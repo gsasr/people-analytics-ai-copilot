@@ -1,0 +1,10 @@
+.doc { max-width: 900px; padding-block: 25px 45px; }
+.doc h1 { font-size: clamp(2rem,4vw,3.4rem); margin-bottom: 20px; }
+.doc h2 { font-size: 1.55rem; margin: 24px 0 10px; }
+.doc h3 { margin-top: 19px; }
+.doc p { margin: 8px 0 13px; }
+.doc pre { background: #edf5f3; border: 1px solid #cedee0; border-radius: 10px; padding: 12px; overflow: auto; }
+.doc a { color: #126f62; }
+.doc td { min-width: 80px; }
+.doc code { overflow-wrap: anywhere; }
+.doc .back { display: inline-block; font-weight: 700; margin-bottom: 13px; }

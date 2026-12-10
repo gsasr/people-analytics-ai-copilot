@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+workers.csv
+test-results/
+site/docs/
+.env
+.env.*
+*.log
+
+.venv-tools/

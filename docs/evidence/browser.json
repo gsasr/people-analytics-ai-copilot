@@ -1,0 +1,11 @@
+{
+  "browser": "147.0.7727.15",
+  "desktop": "1440×1050",
+  "mobile": "390×844",
+  "desktop_load_and_kpis_ms": 618,
+  "errors": 0,
+  "failed_responses": 0,
+  "documented_links": 5,
+  "cases_exercised": 8,
+  "origin": "local loopback"
+}
