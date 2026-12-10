@@ -92,9 +92,11 @@ try {
   await tab('Simulação');
   assert.equal(await page.locator('#scenarios tbody tr').count(), 3);
   assert.equal(await page.locator('#sensitivity tbody tr').count(), 3);
-  const old = await page.locator('#scenarios').innerText();
-  await page.locator('#reduction').press('ArrowRight');
-  assert.notEqual(await page.locator('#scenarios').innerText(), old);
+  const intermediate = page.locator('#scenarios tbody tr').nth(1);
+  const oldCost = await intermediate.locator('td').last().innerText();
+  await page.locator('#reduction').fill('35');
+  await page.waitForFunction(() => document.querySelector('#scenarios tbody tr:nth-child(2) td')?.textContent === '35,0%');
+  assert.notEqual(await intermediate.locator('td').last().innerText(), oldCost);
   await pause(5700);
   await tab('Transparência');
   assert.ok(await page.locator('#catalog tr').count() >= 20);
