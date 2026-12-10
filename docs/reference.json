@@ -1,0 +1,14 @@
+{
+  "worker_months": 21180,
+  "fictional_distinct_ids": 1196,
+  "missing_absence_records": 999,
+  "rollup_cells": 1800,
+  "published_segment_cells": 672,
+  "scopes": 1800,
+  "comparisons": 75600,
+  "maximum_absolute_error": 1.1641532182693481e-10,
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 1e-10,
+  "synthetic_raw_sha256": "51b7750ccd10e0be9e0b32cd4e9c43029602a5b43dc29abad9793194d82180d1",
+  "public_sha256": "410de9dc81dfe0d2cadaa05374adc8359d5cb6502d0172808582235c97adf006"
+}

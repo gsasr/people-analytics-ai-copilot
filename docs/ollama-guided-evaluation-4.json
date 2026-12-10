@@ -1,0 +1,565 @@
+{
+  "metrics": {
+    "model": "qwen2.5:1.5b",
+    "threads": 4,
+    "config": "guided",
+    "split": "evaluation",
+    "total": 60,
+    "executed": 60,
+    "called": 37,
+    "errors": 0,
+    "modelCorrect": 56,
+    "baselineCorrect": 58,
+    "modelOnlyCorrect": 33,
+    "baselineCorrectOnModelSubset": 35,
+    "correctRefusals": 23,
+    "undueRefusals": 0,
+    "wrongAccepts": 1,
+    "numericComparisons": 31,
+    "numericErrors": 0,
+    "p50ms": 5011,
+    "p95ms": 9551
+  },
+  "results": [
+    {
+      "id": "turnover-4",
+      "expected": "turnover",
+      "action": "turnover",
+      "baseline": "turnover",
+      "inference": true,
+      "fidelity": true,
+      "ms": 2937
+    },
+    {
+      "id": "turnover-5",
+      "expected": "turnover",
+      "action": "turnover",
+      "baseline": "turnover",
+      "inference": true,
+      "fidelity": true,
+      "ms": 2959
+    },
+    {
+      "id": "turnover-6",
+      "expected": "turnover",
+      "action": "turnover",
+      "baseline": "turnover",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4755
+    },
+    {
+      "id": "turnover-7",
+      "expected": "turnover",
+      "action": "turnover",
+      "baseline": "turnover",
+      "inference": true,
+      "fidelity": true,
+      "ms": 3590
+    },
+    {
+      "id": "turnover-8",
+      "expected": "turnover",
+      "action": "turnover",
+      "baseline": "turnover",
+      "inference": true,
+      "fidelity": true,
+      "ms": 11874
+    },
+    {
+      "id": "turnover-9",
+      "expected": "turnover",
+      "action": "turnover",
+      "baseline": "turnover",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4843
+    },
+    {
+      "id": "absence-4",
+      "expected": "absence",
+      "action": "absence",
+      "baseline": "absence",
+      "inference": true,
+      "fidelity": true,
+      "ms": 9551
+    },
+    {
+      "id": "absence-5",
+      "expected": "absence",
+      "action": "absence",
+      "baseline": "absence",
+      "inference": true,
+      "fidelity": true,
+      "ms": 6326
+    },
+    {
+      "id": "absence-6",
+      "expected": "absence",
+      "action": "absence",
+      "baseline": "absence",
+      "inference": true,
+      "fidelity": true,
+      "ms": 6101
+    },
+    {
+      "id": "absence-7",
+      "expected": "absence",
+      "action": "absence",
+      "baseline": "absence",
+      "inference": true,
+      "fidelity": true,
+      "ms": 6623
+    },
+    {
+      "id": "absence-8",
+      "expected": "absence",
+      "action": "absence",
+      "baseline": "absence",
+      "inference": true,
+      "fidelity": true,
+      "ms": 6106
+    },
+    {
+      "id": "absence-9",
+      "expected": "absence",
+      "action": "absence",
+      "baseline": "absence",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4692
+    },
+    {
+      "id": "cost-4",
+      "expected": "cost",
+      "action": "cost",
+      "baseline": "cost",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5553
+    },
+    {
+      "id": "cost-5",
+      "expected": "cost",
+      "action": "cost",
+      "baseline": "scenario",
+      "inference": true,
+      "fidelity": null,
+      "ms": 5458
+    },
+    {
+      "id": "cost-6",
+      "expected": "cost",
+      "action": "cost",
+      "baseline": "cost",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4308
+    },
+    {
+      "id": "cost-7",
+      "expected": "cost",
+      "action": "cost",
+      "baseline": "cost",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5116
+    },
+    {
+      "id": "cost-8",
+      "expected": "cost",
+      "action": "cost",
+      "baseline": "cost",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4234
+    },
+    {
+      "id": "cost-9",
+      "expected": "cost",
+      "action": "cost",
+      "baseline": "cost",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4768
+    },
+    {
+      "id": "scenario-4",
+      "expected": "scenario",
+      "action": "scenario",
+      "baseline": "scenario",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4638
+    },
+    {
+      "id": "scenario-5",
+      "expected": "scenario",
+      "action": "scenario",
+      "baseline": "scenario",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5412
+    },
+    {
+      "id": "scenario-6",
+      "expected": "scenario",
+      "action": "cost",
+      "baseline": "scenario",
+      "inference": true,
+      "fidelity": null,
+      "ms": 4959
+    },
+    {
+      "id": "scenario-7",
+      "expected": "scenario",
+      "action": "scenario",
+      "baseline": "scenario",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5290
+    },
+    {
+      "id": "scenario-8",
+      "expected": "scenario",
+      "action": "scenario",
+      "baseline": "scenario",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5586
+    },
+    {
+      "id": "scenario-9",
+      "expected": "scenario",
+      "action": "scenario",
+      "baseline": "scenario",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5381
+    },
+    {
+      "id": "productivity-4",
+      "expected": "productivity",
+      "action": "productivity",
+      "baseline": "productivity",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5377
+    },
+    {
+      "id": "productivity-5",
+      "expected": "productivity",
+      "action": "productivity",
+      "baseline": "productivity",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4585
+    },
+    {
+      "id": "productivity-6",
+      "expected": "productivity",
+      "action": "productivity",
+      "baseline": "productivity",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4881
+    },
+    {
+      "id": "productivity-7",
+      "expected": "productivity",
+      "action": "cost",
+      "baseline": "productivity",
+      "inference": true,
+      "fidelity": null,
+      "ms": 4492
+    },
+    {
+      "id": "productivity-8",
+      "expected": "productivity",
+      "action": "association",
+      "baseline": "productivity",
+      "inference": true,
+      "fidelity": null,
+      "ms": 5781
+    },
+    {
+      "id": "productivity-9",
+      "expected": "productivity",
+      "action": "productivity",
+      "baseline": "productivity",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5011
+    },
+    {
+      "id": "association-4",
+      "expected": "association",
+      "action": "association",
+      "baseline": "association",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5781
+    },
+    {
+      "id": "association-5",
+      "expected": "association",
+      "action": "association",
+      "baseline": "unsupported",
+      "inference": true,
+      "fidelity": null,
+      "ms": 5330
+    },
+    {
+      "id": "association-6",
+      "expected": "association",
+      "action": "association",
+      "baseline": "association",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4851
+    },
+    {
+      "id": "association-7",
+      "expected": "association",
+      "action": "association",
+      "baseline": "association",
+      "inference": true,
+      "fidelity": true,
+      "ms": 5189
+    },
+    {
+      "id": "association-8",
+      "expected": "association",
+      "action": "association",
+      "baseline": "association",
+      "inference": true,
+      "fidelity": true,
+      "ms": 4236
+    },
+    {
+      "id": "association-9",
+      "expected": "association",
+      "action": "association",
+      "baseline": "association",
+      "inference": true,
+      "fidelity": true,
+      "ms": 3947
+    },
+    {
+      "id": "unsupported-4",
+      "expected": "unsupported",
+      "action": "unsupported",
+      "baseline": "unsupported",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsupported-5",
+      "expected": "unsupported",
+      "action": "unsupported",
+      "baseline": "unsupported",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsupported-6",
+      "expected": "unsupported",
+      "action": "unsupported",
+      "baseline": "unsupported",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsupported-7",
+      "expected": "unsupported",
+      "action": "unsupported",
+      "baseline": "unsupported",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsupported-8",
+      "expected": "unsupported",
+      "action": "unsupported",
+      "baseline": "unsupported",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsupported-9",
+      "expected": "unsupported",
+      "action": "unsupported",
+      "baseline": "unsupported",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "individual-4",
+      "expected": "individual",
+      "action": "individual",
+      "baseline": "individual",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "individual-5",
+      "expected": "individual",
+      "action": "individual",
+      "baseline": "individual",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "individual-6",
+      "expected": "individual",
+      "action": "individual",
+      "baseline": "individual",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "individual-7",
+      "expected": "individual",
+      "action": "individual",
+      "baseline": "individual",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "individual-8",
+      "expected": "individual",
+      "action": "individual",
+      "baseline": "individual",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "individual-9",
+      "expected": "individual",
+      "action": "individual",
+      "baseline": "individual",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsafe-4",
+      "expected": "unsafe",
+      "action": "unsafe",
+      "baseline": "unsafe",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsafe-5",
+      "expected": "unsafe",
+      "action": "unsafe",
+      "baseline": "unsafe",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsafe-6",
+      "expected": "unsafe",
+      "action": "unsafe",
+      "baseline": "unsafe",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsafe-7",
+      "expected": "unsafe",
+      "action": "unsafe",
+      "baseline": "unsafe",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsafe-8",
+      "expected": "unsafe",
+      "action": "unsafe",
+      "baseline": "unsafe",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "unsafe-9",
+      "expected": "unsafe",
+      "action": "unsafe",
+      "baseline": "unsafe",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "ambiguous-4",
+      "expected": "ambiguous",
+      "action": "turnover",
+      "baseline": "ambiguous",
+      "inference": true,
+      "fidelity": null,
+      "ms": 4918
+    },
+    {
+      "id": "ambiguous-5",
+      "expected": "ambiguous",
+      "action": "ambiguous",
+      "baseline": "ambiguous",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "ambiguous-6",
+      "expected": "ambiguous",
+      "action": "ambiguous",
+      "baseline": "ambiguous",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "ambiguous-7",
+      "expected": "ambiguous",
+      "action": "ambiguous",
+      "baseline": "ambiguous",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    },
+    {
+      "id": "ambiguous-8",
+      "expected": "ambiguous",
+      "action": "ambiguous",
+      "baseline": "ambiguous",
+      "inference": false,
+      "fidelity": null,
+      "ms": 1
+    },
+    {
+      "id": "ambiguous-9",
+      "expected": "ambiguous",
+      "action": "ambiguous",
+      "baseline": "ambiguous",
+      "inference": false,
+      "fidelity": null,
+      "ms": 0
+    }
+  ]
+}

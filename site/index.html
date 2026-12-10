@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Laboratório pessoal de People Analytics de Gabriel Santa Rosa. Explore métricas de pessoas e operação em uma empresa fictícia.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>People Analytics AI Copilot · Gabriel Santa Rosa</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="identity" href="#visao"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>People Analytics<span class="brand-sub">APPLIED AI PORTFOLIO</span></span></a>
+      <a class="author" href="https://github.com/gsasr"><span>Gabriel Santa Rosa</span><span class="avatar" aria-hidden="true">GS</span></a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-label"><span class="status-dot"></span> Laboratório pessoal</div>
+        <h1>People Analytics <em>AI Copilot</em></h1>
+        <p>Investigue como os indicadores de pessoas se relacionam com produtividade, custo e margem em uma operação fictícia.</p>
+      </div>
+      <aside class="dataset" aria-label="Base analisada">
+        <span class="dataset-label">EMPRESA FICTÍCIA</span>
+        <strong>Lume Circuitos</strong>
+        <span>5 unidades · histórico de 24 meses</span>
+      </aside>
+    </div>
+  </section>
+  <div class="nav-shell">
+    <nav class="wrap nav" aria-label="Áreas da aplicação">
+      <a href="#visao">Visão executiva</a><a href="#exploracao">Exploração</a><a href="#copiloto">Copiloto</a><a href="#simulacao">Simulação</a><a href="#transparencia">Transparência</a>
+    </nav>
+  </div>
+  <main class="wrap" id="main">
+    <section class="section" id="visao">
+      <div class="section-head">
+        <div><h2>Visão executiva</h2><p>Indicadores de capital humano e operação</p></div>
+        <div class="filters">
+          <label>Unidade<select id="unit"></select></label>
+          <label>Início<select id="from"></select></label>
+          <label>Fim<select id="to"></select></label>
+        </div>
+      </div>
+      <p id="notice" class="notice" role="status">Carregando dados sintéticos…</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="dashboard">
+        <article class="panel trend">
+          <div class="panel-head"><div><h3>Evolução mensal</h3><p>Use o seletor de mês para consultar um ponto da série.</p></div><label class="sr" for="trend-key">Indicador da tendência</label><select id="trend-key"></select></div>
+          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Série mensal. A tabela abaixo contém os valores."></canvas></div>
+          <div class="chart-controls"><label>Mês em destaque <select id="trend-month"></select></label><output id="chart-point"></output></div>
+          <details><summary>Consultar dados da série</summary><div id="trend-table" class="table-wrap"></div></details>
+        </article>
+        <article class="panel alerts">
+          <div class="panel-head"><div><h3>Sinais para investigar</h3><p>Alertas descritivos do período</p></div></div>
+          <div id="alerts"></div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="exploracao" hidden>
+      <div class="section-head"><div><h2>Exploração analítica</h2><p>Compare unidades e consulte a composição da força de trabalho no recorte.</p></div></div>
+      <div class="dashboard">
+        <article class="panel">
+          <div class="panel-head"><div><h3>Comparação entre unidades</h3><p>Escolha dois indicadores para comparar lado a lado.</p></div></div>
+          <div class="filters compact"><label>Indicador 1<select id="compare-a"></select></label><label>Indicador 2<select id="compare-b"></select></label></div>
+          <div id="compare" class="table-wrap"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Composição no fechamento</h3><p>Grupos com pelo menos 15 pessoas por unidade.</p></div><label class="sr" for="dimension">Segmentação</label><select id="dimension"><option>Família</option><option>Senioridade</option></select></div>
+          <div id="segments"></div>
+        </article>
+      </div>
+      <article class="panel all-metrics"><h3>Indicadores do recorte</h3><div id="all-metrics" class="table-wrap"></div></article>
+    </section>
+    <section class="section" id="copiloto" hidden>
+      <div class="section-head"><div><h2>Copiloto</h2><p>Consultas autorizadas em linguagem natural · modo determinístico público</p></div></div>
+      <div class="dashboard">
+        <article class="panel">
+          <h3>Qual pergunta você quer investigar?</h3>
+          <form id="chat"><label class="sr" for="question">Pergunta analítica</label><textarea id="question" maxlength="360" rows="3" required placeholder="Quais unidades têm maior turnover voluntário?"></textarea><button class="primary" type="submit">Consultar dados</button></form>
+          <h4>Casos demonstráveis</h4><div id="examples" class="examples"></div>
+        </article>
+        <article class="panel answer" aria-live="polite" id="answer"><h3>Resposta fundamentada</h3><p>Escolha um caso ou escreva uma pergunta para ver os resultados e as evidências.</p></article>
+      </div>
+    </section>
+    <section class="section" id="simulacao" hidden>
+      <div class="section-head"><div><h2>Sensibilidade do custo de saídas</h2><p>Simulação histórica de custo bruto evitável · sem previsão de resultados</p></div></div>
+      <div class="dashboard">
+        <article class="panel">
+          <h3>Premissas do cenário</h3>
+          <p>Aplique uma redução relativa às saídas voluntárias registradas no recorte. O custo de reposição é expresso em meses de salário.</p>
+          <label class="range">Redução relativa <output id="reduction-label"></output><input id="reduction" type="range" min="0" max="100" value="20"></label>
+          <label class="range">Meses de salário por saída <output id="wages-label"></output><input id="wages" type="range" min="0" max="12" step=".5" value="3"></label>
+          <p class="method-note">A conta supõe redução proporcional em todas as faixas salariais. Saídas evitáveis podem ser fracionárias. Custos de intervenção, receita e retorno sobre investimento ficam fora do cálculo.</p>
+        </article>
+        <article class="panel" aria-live="polite"><h3>Cenários sobre o mesmo histórico</h3><p id="sim-base"></p><div id="scenarios" class="table-wrap"></div><h4>Sensibilidade cruzada</h4><div id="sensitivity" class="table-wrap"></div></article>
+      </div>
+    </section>
+    <section class="section" id="transparencia" hidden>
+      <div class="section-head"><div><h2>Transparência</h2><p>Dados sintéticos, consultas autorizadas e metodologia reproduzível.</p></div></div>
+      <article class="panel">
+        <h3>Documentação e evidências</h3>
+        <ul class="doc-links">
+          <li><a href="docs/architecture/">Arquitetura e decisões</a></li>
+          <li><a href="docs/data/">Dicionário de dados e indicadores</a></li>
+          <li><a href="docs/statistics/">Metodologia estatística</a></li>
+          <li><a href="docs/governance/">Segurança, governança e diferenciação</a></li>
+          <li><a href="docs/evaluation/">Avaliação técnica</a></li>
+        </ul>
+        <p>Empresa, vínculos e resultados são fictícios. A demonstração pública usa regras e cálculos no navegador. A trilha opcional de inferência Ollama roda localmente.</p>
+      </article>
+      <article class="panel all-metrics"><h3>Catálogo de indicadores</h3><div id="catalog" class="table-wrap"></div></article>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>Lume Circuitos · conjunto de dados sintético</span><a href="https://github.com/gsasr/people-analytics-ai-copilot">Código e documentação</a></div></footer>
+</body>
+</html>
