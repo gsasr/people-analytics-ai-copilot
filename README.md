@@ -12,7 +12,7 @@ Demonstre oito casos pela aba Copiloto, incluindo turnover por unidade, faltas, 
 - [Arquitetura e decisões](docs/architecture.md)
 - [Dicionário de dados e indicadores](docs/data.md)
 - [Metodologia estatística](docs/statistics.md)
-- [Segurança e diferenciação da ValoraLab](docs/governance.md)
+- [Segurança, governança e independência](docs/governance.md)
 - [Avaliação reproduzível](docs/evaluation.md)
 
 ### Executar localmente
