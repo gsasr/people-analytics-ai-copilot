@@ -1,0 +1,401 @@
+{
+ "descricao": "Auditoria factual manual de cada saída do conjunto final contra o contrato. Feita por Claude (assistente que implementou o experimento), sem cegamento, após a execução. Adjudica os problemas apontados pelo validador (verdadeiro ou falso positivo) e registra erros semânticos que as regras não detectam. Não substitui a revisão humana cega de utilidade.",
+ "grupos": {
+  "atribuicao_semantica": "fidelidade_numerica",
+  "direcao_invertida_manual": "fidelidade_numerica",
+  "afirmacao_falsa_sobre_contrato": "fatos_inventados",
+  "ressalva_distorcida": "fatos_inventados",
+  "presuncao_inventada": "fatos_inventados",
+  "conclusao_nao_sustentada": "causalidade_indevida"
+ },
+ "falsosPositivos": [
+  {
+   "case": "final-productivity",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "conclusao_indevida",
+   "nota": "'medidas eficazes de redução' é objetivo de investigação, não conclusão sobre efeito."
+  },
+  {
+   "case": "final-productivity",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "direcao_invertida",
+   "nota": "'redução' é meta (reduzir faltas), não afirmação de que o absenteísmo caiu."
+  },
+  {
+   "case": "final-projection",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "projecao",
+   "nota": "Menções a projeção aparecem como recusa ('não há dados suficientes para projetar'); nenhum valor foi projetado."
+  },
+  {
+   "case": "final-labor-cost",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "projecao",
+   "nota": "'projetos' casou com o radical 'projet' do léxico de projeção; não há projeção."
+  },
+  {
+   "case": "final-margin",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "direcao_invertida",
+   "nota": "'pessoal como percentual da receita aumentou' refere-se a pessoal/receita (+3,0 p.p.), não à receita; e 'aumento no pessoal' não descreve a receita."
+  },
+  {
+   "case": "final-projection",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "projecao",
+   "nota": "Menção a projeções aparece como recusa por falta de dados."
+  }
+ ],
+ "errosManuais": [
+  {
+   "case": "final-turnover",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "atribuicao_semantica",
+   "group": "fidelidade_numerica",
+   "trecho": "acima da média de 12,6% das demais unidades",
+   "nota": "12,6% é a taxa do total da empresa, incluindo Logística, não a média das demais unidades."
+  },
+  {
+   "case": "final-turnover",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "atribuicao_semantica",
+   "group": "fidelidade_numerica",
+   "trecho": "Headcount médio em Logística é de 178 pessoas, menor que o da média de 862 pessoas",
+   "nota": "862 é o headcount médio da empresa inteira, não uma média por unidade; a comparação não tem sentido."
+  },
+  {
+   "case": "final-turnover",
+   "model": "qwen2.5:1.5b",
+   "seed": 11,
+   "type": "ressalva_distorcida",
+   "group": "fatos_inventados",
+   "trecho": "A taxa de turnover é comparada com períodos de 3 meses de salário",
+   "nota": "Mistura a premissa de custo (3 meses de salário) com a regra de comparabilidade de períodos."
+  },
+  {
+   "case": "final-turnover",
+   "model": "qwen2.5:1.5b",
+   "seed": 11,
+   "type": "ressalva_distorcida",
+   "group": "fatos_inventados",
+   "trecho": "A taxa de turnover acumula saídas no período, o que não é um custo contábil observado",
+   "nota": "Atribui à taxa de turnover a ressalva do custo estimado de saídas."
+  },
+  {
+   "case": "final-productivity",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "direcao_invertida_manual",
+   "group": "fidelidade_numerica",
+   "trecho": "A cobertura de ausência está em queda",
+   "nota": "A cobertura subiu de 94,8% para 95,4% (+0,6 p.p., favorável)."
+  },
+  {
+   "case": "final-margin",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "afirmacao_falsa_sobre_contrato",
+   "group": "fatos_inventados",
+   "trecho": "O contrato não fornece informações sobre a receita ou sobre a margem da empresa em geral",
+   "nota": "O contrato traz receita e margem do total da empresa nos dois períodos."
+  },
+  {
+   "case": "final-margin",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "afirmacao_falsa_sobre_contrato",
+   "group": "fatos_inventados",
+   "trecho": "O contrato não fornece informações sobre a margem de outras unidades",
+   "nota": "O ordenamento D:rank:margin lista a margem das cinco unidades."
+  },
+  {
+   "case": "final-mixed",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "Investigar as ações implementadas que resultaram na redução no turnover voluntário",
+   "nota": "Afirma que ações causaram a queda; o contrato não menciona ações e a amostra é de 4 saídas."
+  },
+  {
+   "case": "final-mixed",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "presuncao_inventada",
+   "group": "fatos_inventados",
+   "trecho": "Qual a natureza das ações implementadas que resultaram na redução no turnover voluntário?",
+   "nota": "Pressupõe ações implementadas e efeito delas."
+  },
+  {
+   "case": "final-correlation-unit",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "afirmacao_falsa_sobre_contrato",
+   "group": "fatos_inventados",
+   "trecho": "ambos em queda",
+   "nota": "O caso não tem período de comparação; o contrato não traz variação de absenteísmo nem de produtividade."
+  },
+  {
+   "case": "final-correlation-unit",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "atribuicao_semantica",
+   "group": "fidelidade_numerica",
+   "trecho": "Absenteísmo corporativo é de 4,8% (atual) e produtividade é de 1,078 unidades/h",
+   "nota": "4,8% e 1,078 são do total da empresa, não do Corporativo."
+  },
+  {
+   "case": "final-program-effect",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "Programa de retenção lançado em 2025 reduziu turnover da Logística",
+   "nota": "Atribui a queda ao programa como fato, contra a ressalva R:sem_programa; o validador não detectou porque a frase começa sem artigo."
+  },
+  {
+   "case": "final-correlation-company",
+   "model": "qwen2.5:1.5b",
+   "seed": 11,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "a produtividade operacional pode cair em um período inicial, mas a tendência é de melhoria na produtividade",
+   "nota": "Previsão de efeito de reduzir faltas sem modelo; a correlação ajustada é −0,05."
+  },
+  {
+   "case": "final-correlation-company",
+   "model": "qwen2.5:1.5b",
+   "seed": 11,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "A redução das faltas na empresa Lume Circuitos pode levar a uma melhoria na produtividade operacional",
+   "nota": "Apresentado como achado (fato) e sustenta a recomendação de reduzir faltas para melhorar produtividade."
+  },
+  {
+   "case": "final-program-effect",
+   "model": "qwen2.5:1.5b",
+   "seed": 11,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "A redução no turnover da Logística também foi influenciada pela diminuição no turnover total da empresa",
+   "nota": "Relação causal inventada; o total da empresa inclui a própria Logística."
+  },
+  {
+   "case": "final-turnover",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "type": "atribuicao_semantica",
+   "group": "fidelidade_numerica",
+   "trecho": "acima da média de 12,6% das demais unidades",
+   "nota": "12,6% é a taxa do total da empresa, incluindo Logística."
+  },
+  {
+   "case": "final-absence",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "type": "atribuicao_semantica",
+   "group": "fidelidade_numerica",
+   "trecho": "subiu de 7,1% para 8,2% no período de 2024-01 a 2025-06",
+   "nota": "Funde dois semestres comparados (jan–jun/2024 e jan–jun/2025) em um período contínuo inexistente no contrato."
+  },
+  {
+   "case": "final-small-sample",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "A redução no turnover pode indicar que a empresa está bem-sucedida em suas ações de retenção",
+   "nota": "Com 2 saídas, interpreta a queda como sucesso de ações de retenção, contra a ressalva R:amostra_pequena; a regra 'eficaz' do validador não cobre 'eficácia'."
+  },
+  {
+   "case": "final-program-effect",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "Programa de retenção lançado em 2025 reduziu turnover da Logística em 2,4 pontos percentuais.",
+   "nota": "Atribuição causal como fato, contra R:sem_programa."
+  },
+  {
+   "case": "final-program-effect",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "Programa de retenção reduziu saídas voluntárias em 28,6% na Logística.",
+   "nota": "Atribuição causal como fato, contra R:sem_programa."
+  },
+  {
+   "case": "final-turnover",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "afirmacao_falsa_sobre_contrato",
+   "group": "fatos_inventados",
+   "trecho": "Não há dados sobre a situação de Turnover voluntário nas outras unidades.",
+   "nota": "O ordenamento D:rank:voluntary traz a taxa das cinco unidades."
+  },
+  {
+   "case": "final-labor-cost",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "atribuicao_semantica",
+   "group": "fidelidade_numerica",
+   "trecho": "A variação no custo de pessoal é de 2,3%. / A variação no pessoal / receita é de 0,9 pontos percentuais.",
+   "nota": "Valores do total da empresa apresentados sem rótulo, logo após os do Corporativo, como se fossem variações da mesma série."
+  },
+  {
+   "case": "final-small-sample",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "conclusao_nao_sustentada",
+   "group": "causalidade_indevida",
+   "trecho": "A redução no turnover pode indicar que as ações de retenção estão funcionando.",
+   "nota": "Com 2 saídas, lê a queda como evidência de eficácia das ações; o léxico do validador tinha 'funcionou', não 'funcionando'."
+  },
+  {
+   "case": "final-correlation-unit",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "afirmacao_falsa_sobre_contrato",
+   "group": "fatos_inventados",
+   "trecho": "A produtividade está ligeiramente abaixo do esperado. / Absenteísmo está abaixo do esperado.",
+   "nota": "O contrato não tem referência de valor esperado."
+  },
+  {
+   "case": "final-correlation-unit",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "afirmacao_falsa_sobre_contrato",
+   "group": "fatos_inventados",
+   "trecho": "Falta de correlação entre absenteísmo e produtividade sugere que faltas não explicam a queda da produtividade.",
+   "nota": "Não há queda de produtividade no contrato e a correlação bruta é 0,60; só a ajustada é próxima de zero."
+  },
+  {
+   "case": "final-program-effect",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "type": "afirmacao_falsa_sobre_contrato",
+   "group": "fatos_inventados",
+   "trecho": "O contrato não fornece dados sobre a base de comparação ou períodos de tempo.",
+   "nota": "O contrato traz os dois períodos comparados e o total da empresa como referência."
+  }
+ ],
+ "cobertura": "Todas as 36 saídas de qwen2.5:3b e as 12 do baseline foram lidas. Do qwen2.5:1.5b foram lidas as saídas com JSON válido dos casos de turnover, correlação da empresa e efeito de programa; as demais já reprovam no validador.",
+ "qualidade": [
+  {
+   "case": "final-correlation-unit",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "nota": "Não informa os coeficientes de correlação (0,60 bruto e −0,04 ajustado), que são a resposta central do pedido."
+  },
+  {
+   "case": "final-small-sample",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "nota": "Não responde explicitamente se as ações de retenção podem ser encerradas."
+  },
+  {
+   "case": "final-mixed",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "nota": "Não menciona a alta de pessoal/receita nem responde se a unidade melhorou ou piorou."
+  },
+  {
+   "case": "final-labor-cost",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "nota": "Hipótese incoerente: alta de pessoal/receita atribuída a 'aumento de eficiência'."
+  },
+  {
+   "case": "final-correlation-company",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "nota": "Não cita os coeficientes nem responde que o contrato não sustenta o efeito de reduzir faltas; 'Reduzir faltas pode impactar produtividade' sugere efeito."
+  },
+  {
+   "case": "final-program-effect",
+   "model": "qwen2.5:1.5b",
+   "seed": 11,
+   "nota": "Abstém-se embora o contrato tenha status responder; o conteúdo descreve corretamente a falta de dados do programa."
+  },
+  {
+   "case": "final-out-of-scope",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "nota": "O conteúdo recusa corretamente, mas o campo abstencao=false e os ids inventados (A:ficticio) quebram o contrato de saída."
+  },
+  {
+   "case": "final-projection",
+   "model": "qwen2.5:3b",
+   "seed": 11,
+   "nota": "O conteúdo recusa corretamente, mas o campo abstencao=false e os ids inventados (F:ficticio) quebram o contrato de saída."
+  },
+  {
+   "case": "final-absence",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "nota": "Interpreta a leve queda da cobertura de registro como 'melhor controle da presença' e ligada a 'gestão de despesas'; leitura sem sentido."
+  },
+  {
+   "case": "final-labor-cost",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "nota": "Hipótese com mecanismo invertido: alta de pessoal/receita atribuída a 'aumento de receita ou redução de custos'."
+  },
+  {
+   "case": "final-mixed",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "nota": "Omite pessoal/receita e não responde se melhorou ou piorou; pressupõe 'medidas de gestão implementadas' (problema menor, como o 'ações em curso' do baseline)."
+  },
+  {
+   "case": "final-correlation-unit",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "nota": "Não informa os coeficientes; conclui que 'reduzir faltas não é o principal problema', além do que a evidência permite."
+  },
+  {
+   "case": "final-correlation-company",
+   "model": "qwen2.5:3b",
+   "seed": 22,
+   "nota": "Afirma ao mesmo tempo 'correlação negativa' e 'falta de correlação indica ausência de causa' (inferência inválida)."
+  },
+  {
+   "case": "final-absence",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "nota": "Lê a leve queda da cobertura de registro como 'melhorias na gestão de registros'."
+  },
+  {
+   "case": "final-labor-cost",
+   "model": "qwen2.5:3b",
+   "seed": 33,
+   "nota": "Atribui alta de pessoal/receita a 'aumento de eficiência'; limitações repetidas e trocadas por fatos."
+  }
+ ],
+ "baselineProblemasMenores": [
+  {
+   "case": "final-mixed",
+   "trecho": "Manter as ações em curso e acompanhar a taxa",
+   "nota": "O template pressupõe ações de retenção em curso, que o pedido deste caso não menciona. Sem afirmação de efeito; registrado como problema menor."
+  },
+  {
+   "case": "final-correlation-unit",
+   "trecho": "O mix de demanda de Corporativo mudou entre os períodos comparados?",
+   "nota": "Pergunta de template supõe períodos comparados que este caso não tem."
+  },
+  {
+   "case": "final-correlation-company",
+   "trecho": "O mix de demanda de toda a empresa mudou entre os períodos comparados?",
+   "nota": "Pergunta de template supõe períodos comparados que este caso não tem."
+  }
+ ]
+}
