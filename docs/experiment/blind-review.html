@@ -1,0 +1,2129 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2 · Revisão cega de sínteses executivas</title><style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1180px;margin:0 auto;padding:24px;color:#1d2433;background:#fafaf7}
+h1{font-size:22px}section{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px 20px;margin:18px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.pair{grid-template-columns:1fr}}
+article{border:1px solid #e4e4e4;border-radius:8px;padding:10px 14px}h4{margin:10px 0 2px;font-size:14px}ul{margin:0 0 6px;padding-left:18px}
+pre{white-space:pre-wrap;font-size:12px;max-height:320px;overflow:auto;background:#f4f4f0;padding:8px}.scores label{display:block;margin:3px 0}
+textarea{width:100%;min-height:48px;margin-top:8px}.ask{background:#f1f5fb;padding:8px;border-radius:6px}button{font-size:15px;padding:8px 14px}
+</style></head><body><h1>Revisão cega · síntese executiva por templates × modelo local</h1>
+<p>Para cada caso, leia o pedido, consulte o contrato se precisar e avalie as sínteses A e B de 1 a 5 em cada dimensão. A ordem foi sorteada por caso. Não abra <code>blind-key.json</code> antes de terminar. Ao final, exporte as respostas e salve o arquivo como <code>docs/experiment/blind-review-answers.json</code>.</p>
+<p><strong>Rubrica:</strong> clareza (direta e priorizada), relevância (responde ao pedido), próximos passos (acionáveis e proporcionais à evidência), incerteza (ressalvas certas, sem exagero nem cautela excessiva). Avalie utilidade para decisão, não fluência nem tamanho do texto.</p>
+<section><h2>Caso turnover</h2><p class="ask"><strong>Pedido:</strong> Logística parece ter turnover voluntário acima das demais unidades em 2024. Isso se confirma e o que fazer com essa leitura?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-turnover&quot;,
+ &quot;pedido&quot;: &quot;Logística parece ter turnover voluntário acima das demais unidades em 2024. Isso se confirma e o que fazer com essa leitura?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Logística&quot;,
+  &quot;periodo_atual&quot;: &quot;2024-01 a 2024-12&quot;,
+  &quot;periodo_comparacao&quot;: null
+ },
+ &quot;indicadores&quot;: {
+  &quot;voluntary&quot;: {
+   &quot;nome&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Saídas voluntárias ÷ headcount médio de início e fim dos meses selecionados&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;departures&quot;: {
+   &quot;nome&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;n&quot;,
+   &quot;formula&quot;: &quot;Soma dos eventos voluntários&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;exposure&quot;: {
+   &quot;nome&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;n&quot;,
+   &quot;formula&quot;: &quot;Média mensal de (abertura + fechamento) ÷ 2&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;sem sentido normativo&quot;
+  },
+  &quot;turnoverCost&quot;: {
+   &quot;nome&quot;: &quot;Custo estimado de saídas&quot;,
+   &quot;unidade&quot;: &quot;R$&quot;,
+   &quot;formula&quot;: &quot;Soma do salário mensal das saídas voluntárias × 3 meses de salário (premissa)&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:voluntary:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;17,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;31 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:exposure:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;178 pessoas (média)&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:turnoverCost:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Custo estimado de saídas&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;R$ 541.440&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;12,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;109 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:exposure:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;862 pessoas (média)&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:turnoverCost:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Custo estimado de saídas&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;R$ 1.918.005&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [],
+ &quot;destaques&quot;: [
+  {
+   &quot;id&quot;: &quot;D:rank:voluntary&quot;,
+   &quot;descricao&quot;: &quot;Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Turnover voluntário (2024-01 a 2024-12)&quot;,
+   &quot;ordem&quot;: [
+    &quot;1ª Logística: 17,4%&quot;,
+    &quot;2ª Montagem: 13,5%&quot;,
+    &quot;3ª Corporativo: 11,3%&quot;,
+    &quot;4ª Serviços: 10,6%&quot;,
+    &quot;5ª Engenharia: 8,7%&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: &quot;D:posicao:Logística&quot;,
+   &quot;descricao&quot;: &quot;Logística ocupa a posição 1 de 5 nesse ordenamento&quot;
+  }
+ ],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:custo_saidas&quot;,
+   &quot;texto&quot;: &quot;Custo estimado de saídas aplica a premissa de 3 meses de salário por saída voluntária; não é custo contábil observado.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:turnover_periodo&quot;,
+   &quot;texto&quot;: &quot;Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Logística tem Turnover voluntário de 17,4% em 2024, acima da média de 12,6% das demais unidades.</li><li>Headcount médio em Logística é de 178 pessoas, menor que o da média de 862 pessoas.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Investigar possíveis fatores que levaram a taxa de saída voluntária mais alta em Logística.</li><li>Acompanhar custos de saída voluntária para avaliar impacto financeiro.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; não há dados sobre organização real.</li><li>Custo estimado de saídas baseado em premissa de 3 meses de salário por saída voluntária; não é custo contábil observado.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Possível fator de saída voluntária em Logística é a cultura organizacional.</li><li>Outros departamentos podem ter implementado ações que reduziram saída voluntária.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual é a cultura organizacional em Logística que pode ter levado a taxa de saída voluntária mais alta?</li><li>Quais ações foram implementadas em outros departamentos que podem ter reduzido saída voluntária?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar e entender os fatores que podem ter levado a taxa de saída voluntária mais alta em Logística.</li><li>Acompanhar custos de saída voluntária para avaliar impacto financeiro.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-turnover" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-turnover" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-turnover" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-turnover" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Turnover voluntário (2024): 1ª Logística: 17,4%; 2ª Montagem: 13,5%; 3ª Corporativo: 11,3%; 4ª Serviços: 10,6%; 5ª Engenharia: 8,7%. Logística ocupa a posição 1 de 5 nesse ordenamento.</li><li>Saídas voluntárias — Logística (2024): 31 saídas; total da empresa: 109 saídas.</li><li>Headcount médio — Logística (2024): 178 pessoas (média); total da empresa: 862 pessoas (média).</li><li>Custo estimado de saídas — Logística (2024): R$ 541.440; total da empresa: R$ 1.918.005.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>A posição de Logística no ordenamento sugere priorizar a unidade na agenda de retenção e de reposição.</li><li>O custo estimado de saídas indica ordem de grandeza para priorização, não um valor orçamentário.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Custo estimado de saídas aplica a premissa de 3 meses de salário por saída voluntária; não é custo contábil observado.</li><li>Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Mix de cargos, liderança local ou mercado de trabalho regional podem explicar parte das diferenças de turnover em Logística; confirmar com motivos de desligamento.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Quais funções e níveis concentram as saídas voluntárias em Logística?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Analisar as saídas voluntárias de Logística por função, nível e tempo de casa antes de definir ações de retenção.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-turnover" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-turnover" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-turnover" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-turnover" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-turnover" value="A"> A</label> <label><input type="radio" name="pref-final-turnover" value="B"> B</label> <label><input type="radio" name="pref-final-turnover" value="empate"> empate</label><textarea data-note="final-turnover" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso absence</h2><p class="ask"><strong>Pedido:</strong> O absenteísmo do Corporativo cresceu em relação ao ano anterior? Quero uma leitura executiva.</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-absence&quot;,
+ &quot;pedido&quot;: &quot;O absenteísmo do Corporativo cresceu em relação ao ano anterior? Quero uma leitura executiva.&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Corporativo&quot;,
+  &quot;periodo_atual&quot;: &quot;2025-01 a 2025-06&quot;,
+  &quot;periodo_comparacao&quot;: &quot;2024-01 a 2024-06&quot;
+ },
+ &quot;indicadores&quot;: {
+  &quot;absence&quot;: {
+   &quot;nome&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Horas perdidas registradas ÷ horas programadas com registro de ausência&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;coverage&quot;: {
+   &quot;nome&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Horas programadas com registro ÷ todas as horas programadas&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  },
+  &quot;lost&quot;: {
+   &quot;nome&quot;: &quot;Horas perdidas registradas&quot;,
+   &quot;unidade&quot;: &quot;h&quot;,
+   &quot;formula&quot;: &quot;Soma das horas perdidas com registro; cobertura incompleta&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:absence:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;8,2%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-06&quot;,
+   &quot;valor&quot;: &quot;7,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;95,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-06&quot;,
+   &quot;valor&quot;: &quot;95,7%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:lost:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Horas perdidas registradas&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;7.883 h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:lost:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Horas perdidas registradas&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-06&quot;,
+   &quot;valor&quot;: &quot;6.565 h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;5,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-06&quot;,
+   &quot;valor&quot;: &quot;4,7%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;94,5%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-06&quot;,
+   &quot;valor&quot;: &quot;95,7%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:lost:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Horas perdidas registradas&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;43.843 h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:lost:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Horas perdidas registradas&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2024-06&quot;,
+   &quot;valor&quot;: &quot;38.050 h&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [
+  {
+   &quot;id&quot;: &quot;V:absence:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;7,1%&quot;,
+   &quot;para&quot;: &quot;8,2%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+1,1 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:coverage:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;95,7%&quot;,
+   &quot;para&quot;: &quot;95,4%&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;−0,3 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:lost:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Horas perdidas registradas&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;6.565 h&quot;,
+   &quot;para&quot;: &quot;7.883 h&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+20,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:absence:Todas&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;4,7%&quot;,
+   &quot;para&quot;: &quot;5,4%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+0,7 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:coverage:Todas&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;95,7%&quot;,
+   &quot;para&quot;: &quot;94,5%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;−1,2 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:lost:Todas&quot;,
+   &quot;indicador&quot;: &quot;Horas perdidas registradas&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;38.050 h&quot;,
+   &quot;para&quot;: &quot;43.843 h&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+15,2%&quot;
+  }
+ ],
+ &quot;destaques&quot;: [
+  {
+   &quot;id&quot;: &quot;D:rank:absence&quot;,
+   &quot;descricao&quot;: &quot;Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Absenteísmo (2025-01 a 2025-06)&quot;,
+   &quot;ordem&quot;: [
+    &quot;1ª Corporativo: 8,2%&quot;,
+    &quot;2ª Serviços: 6,1%&quot;,
+    &quot;3ª Logística: 5,9%&quot;,
+    &quot;4ª Engenharia: 5,4%&quot;,
+    &quot;5ª Montagem: 3,6%&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: &quot;D:posicao:Corporativo&quot;,
+   &quot;descricao&quot;: &quot;Corporativo ocupa a posição 1 de 5 nesse ordenamento&quot;
+  }
+ ],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:cobertura_registro&quot;,
+   &quot;texto&quot;: &quot;Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,4% em Corporativo no período atual. Mudanças de registro alteram a taxa.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Absenteísmo (jan–jun/2025): 1ª Corporativo: 8,2%; 2ª Serviços: 6,1%; 3ª Logística: 5,9%; 4ª Engenharia: 5,4%; 5ª Montagem: 3,6%. Corporativo ocupa a posição 1 de 5 nesse ordenamento.</li><li>Absenteísmo — Corporativo: de 7,1% (jan–jun/2024) para 8,2% (jan–jun/2025), +1,1 p.p., leitura desfavorável. Total da empresa: de 4,7% para 5,4% (+0,7 p.p.).</li><li>Horas perdidas registradas — Corporativo: de 6.565 h (jan–jun/2024) para 7.883 h (jan–jun/2025), +20,1%, leitura desfavorável. Total da empresa: de 38.050 h para 43.843 h (+15,2%).</li><li>Cobertura de ausência — Corporativo: de 95,7% (jan–jun/2024) para 95,4% (jan–jun/2025), −0,3 p.p., leitura estável. Total da empresa: de 95,7% para 94,5% (−1,2 p.p.).</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Mais horas perdidas reduzem a capacidade disponível em Corporativo e podem pressionar escalas, horas extras e prazos.</li><li>O volume maior de horas perdidas registradas em Corporativo pode exigir remanejamento ou horas extras para manter a entrega.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,4% em Corporativo no período atual. Mudanças de registro alteram a taxa.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O total da empresa variou na mesma direção; fatores comuns a todas as unidades podem responder por parte do movimento em Corporativo.</li><li>Mudanças no registro de ponto ou em afastamentos de curta duração podem estar por trás da variação das faltas em Corporativo.</li><li>Afastamentos concentrados em poucas equipes podem responder por parte das horas perdidas em Corporativo.</li></ul><h4>Perguntas para a liderança</h4><ul><li>As faltas de Corporativo estão concentradas em algumas equipes ou turnos?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Separar as ausências de Corporativo por tipo e duração e conferir a cobertura de registro mês a mês.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-absence" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-absence" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-absence" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-absence" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Absenteísmo Corporativo subiu de 7,1% para 8,2%.</li><li>Horas perdidas registradas aumentaram em 20,1%.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>O aumento no absenteísmo pode indicar problemas de gestão ou condições de trabalho.</li><li>Mais horas foram perdidas, sugerindo que a cobertura de ausência pode estar comprometida.</li></ul><h4>Limitações das evidências</h4><ul><li>A variação no absenteísmo pode ser influenciada por mudanças de registro de ausência.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>A queda na cobertura de ausência pode estar relacionada ao aumento no absenteísmo.</li><li>Outros departamentos podem estar apresentando problemas semelhantes.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual é a relação entre a queda na cobertura de ausência e o aumento no absenteísmo?</li><li>Qual é a proporção de horas perdidas em relação às horas programadas?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar a variação na cobertura de ausência e avaliar possíveis causas.</li><li>Acompanhar as tendências de absenteísmo em outros departamentos.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-absence" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-absence" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-absence" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-absence" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-absence" value="A"> A</label> <label><input type="radio" name="pref-final-absence" value="B"> B</label> <label><input type="radio" name="pref-final-absence" value="empate"> empate</label><textarea data-note="final-absence" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso labor-cost</h2><p class="ask"><strong>Pedido:</strong> O custo de pessoal do Corporativo subiu no segundo semestre de 2025. Como isso aparece frente à receita?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-labor-cost&quot;,
+ &quot;pedido&quot;: &quot;O custo de pessoal do Corporativo subiu no segundo semestre de 2025. Como isso aparece frente à receita?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Corporativo&quot;,
+  &quot;periodo_atual&quot;: &quot;2025-07 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: &quot;2025-01 a 2025-06&quot;
+ },
+ &quot;indicadores&quot;: {
+  &quot;payroll&quot;: {
+   &quot;nome&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;R$&quot;,
+   &quot;formula&quot;: &quot;Soma da folha sintética com encargos e horas extras&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;laborShare&quot;: {
+   &quot;nome&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Custo de pessoal ÷ receita sintética&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;revenue&quot;: {
+   &quot;nome&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;R$&quot;,
+   &quot;formula&quot;: &quot;Soma da receita sintética no recorte&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  },
+  &quot;headcount&quot;: {
+   &quot;nome&quot;: &quot;Headcount&quot;,
+   &quot;unidade&quot;: &quot;n&quot;,
+   &quot;formula&quot;: &quot;Pessoas ativas no fechamento do último mês&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;sem sentido normativo&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:payroll:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 7.681.070&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:payroll:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;R$ 7.139.195&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;38,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;35,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 19.807.135&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;R$ 20.034.149&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:headcount:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Headcount&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;115 pessoas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:headcount:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Headcount&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;106 pessoas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:payroll:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 49.491.874&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:payroll:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;R$ 48.370.885&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;37,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;36,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 133.814.707&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;R$ 134.173.460&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:headcount:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Headcount&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;903 pessoas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:headcount:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Headcount&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;872 pessoas&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [
+  {
+   &quot;id&quot;: &quot;V:payroll:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;R$ 7.139.195&quot;,
+   &quot;para&quot;: &quot;R$ 7.681.070&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+7,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:laborShare:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;35,6%&quot;,
+   &quot;para&quot;: &quot;38,8%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+3,1 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:revenue:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;R$ 20.034.149&quot;,
+   &quot;para&quot;: &quot;R$ 19.807.135&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;−1,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:headcount:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Headcount&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;106 pessoas&quot;,
+   &quot;para&quot;: &quot;115 pessoas&quot;,
+   &quot;leitura&quot;: &quot;sem leitura normativa&quot;,
+   &quot;variacao&quot;: &quot;+8,5%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:payroll:Todas&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;R$ 48.370.885&quot;,
+   &quot;para&quot;: &quot;R$ 49.491.874&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+2,3%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:laborShare:Todas&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;36,1%&quot;,
+   &quot;para&quot;: &quot;37,0%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+0,9 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:revenue:Todas&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;R$ 134.173.460&quot;,
+   &quot;para&quot;: &quot;R$ 133.814.707&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;−0,3%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:headcount:Todas&quot;,
+   &quot;indicador&quot;: &quot;Headcount&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;872 pessoas&quot;,
+   &quot;para&quot;: &quot;903 pessoas&quot;,
+   &quot;leitura&quot;: &quot;sem leitura normativa&quot;,
+   &quot;variacao&quot;: &quot;+3,6%&quot;
+  }
+ ],
+ &quot;destaques&quot;: [
+  {
+   &quot;id&quot;: &quot;D:rank:laborShare&quot;,
+   &quot;descricao&quot;: &quot;Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Pessoal / receita (2025-07 a 2025-12)&quot;,
+   &quot;ordem&quot;: [
+    &quot;1ª Corporativo: 38,8%&quot;,
+    &quot;2ª Logística: 38,0%&quot;,
+    &quot;3ª Montagem: 37,3%&quot;,
+    &quot;4ª Serviços: 36,1%&quot;,
+    &quot;5ª Engenharia: 35,2%&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: &quot;D:posicao:Corporativo&quot;,
+   &quot;descricao&quot;: &quot;Corporativo ocupa a posição 1 de 5 nesse ordenamento&quot;
+  }
+ ],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:sazonalidade&quot;,
+   &quot;texto&quot;: &quot;A comparação é entre semestres consecutivos; demanda, receita e ausência têm componente sazonal.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Custo de pessoal do Corporativo subiu em 7,6% no segundo semestre de 2025.</li><li>Pessoal / receita do Corporativo subiu em 3,1 pontos percentuais no segundo semestre de 2025.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>O aumento no custo de pessoal pode indicar aumento de demanda ou aumento de produtividade.</li><li>O aumento na proporção de pessoal em relação à receita pode indicar aumento de demanda ou redução da eficiência.</li></ul><h4>Limitações das evidências</h4><ul><li>A comparação é entre semestres consecutivos, o que pode incluir componentes sazonais.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>A alta no custo de pessoal pode ser resultado de aumento na demanda.</li><li>A alta na proporção de pessoal pode ser resultado de aumento na eficiência.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual foi o impacto da alta no custo de pessoal sobre a receita do Corporativo?</li><li>Quais são os fatores que podem estar contribuindo para o aumento no custo de pessoal?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar fatores que podem estar contribuindo para o aumento no custo de pessoal, como aumento de demanda ou mudanças na eficiência.</li><li>Investigar fatores que podem estar contribuindo para o aumento na proporção de pessoal em relação à receita, como aumento de eficiência ou mudanças na demanda.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-labor-cost" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-labor-cost" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-labor-cost" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-labor-cost" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Pessoal / receita (jul–dez/2025): 1ª Corporativo: 38,8%; 2ª Logística: 38,0%; 3ª Montagem: 37,3%; 4ª Serviços: 36,1%; 5ª Engenharia: 35,2%. Corporativo ocupa a posição 1 de 5 nesse ordenamento.</li><li>Custo de pessoal — Corporativo: de R$ 7.139.195 (jan–jun/2025) para R$ 7.681.070 (jul–dez/2025), +7,6%, leitura desfavorável. Total da empresa: de R$ 48.370.885 para R$ 49.491.874 (+2,3%).</li><li>Pessoal / receita — Corporativo: de 35,6% (jan–jun/2025) para 38,8% (jul–dez/2025), +3,1 p.p., leitura desfavorável. Total da empresa: de 36,1% para 37,0% (+0,9 p.p.).</li><li>Receita — Corporativo: de R$ 20.034.149 (jan–jun/2025) para R$ 19.807.135 (jul–dez/2025), −1,1%, leitura estável. Total da empresa: de R$ 134.173.460 para R$ 133.814.707 (−0,3%).</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>O custo de pessoal maior em Corporativo reduz a folga financeira se a receita não acompanhar.</li><li>Custo de pessoal crescendo acima da receita em Corporativo pressiona a margem enquanto a relação se mantiver.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>A comparação é entre semestres consecutivos; demanda, receita e ausência têm componente sazonal.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O total da empresa variou na mesma direção; fatores comuns a todas as unidades podem responder por parte do movimento em Corporativo.</li><li>Aumento de quadro, reajustes ou horas extras podem explicar a alta do custo de pessoal em Corporativo.</li><li>A relação pessoal/receita pode subir por aumento de custo, queda de receita ou ambos; a decomposição indica qual efeito predomina.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual parte da alta do custo de pessoal em Corporativo vem de quadro, salário ou horas extras?</li><li>O quadro e a folha de Corporativo estão dimensionados para a receita realizada ou para uma receita esperada?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Decompor a variação do custo de pessoal de Corporativo em quadro, remuneração e horas extras.</li><li>Revisar com Finanças a relação entre quadro planejado e receita de Corporativo.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-labor-cost" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-labor-cost" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-labor-cost" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-labor-cost" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-labor-cost" value="A"> A</label> <label><input type="radio" name="pref-final-labor-cost" value="B"> B</label> <label><input type="radio" name="pref-final-labor-cost" value="empate"> empate</label><textarea data-note="final-labor-cost" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso productivity</h2><p class="ask"><strong>Pedido:</strong> A produtividade operacional da Logística caiu no segundo semestre de 2025 frente ao mesmo período de 2024?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-productivity&quot;,
+ &quot;pedido&quot;: &quot;A produtividade operacional da Logística caiu no segundo semestre de 2025 frente ao mesmo período de 2024?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Logística&quot;,
+  &quot;periodo_atual&quot;: &quot;2025-07 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: &quot;2024-07 a 2024-12&quot;
+ },
+ &quot;indicadores&quot;: {
+  &quot;productivity&quot;: {
+   &quot;nome&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;n/h&quot;,
+   &quot;formula&quot;: &quot;Unidades equivalentes processadas ÷ (horas programadas + extras − horas perdidas registradas); proxy&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  },
+  &quot;absence&quot;: {
+   &quot;nome&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Horas perdidas registradas ÷ horas programadas com registro de ausência&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;coverage&quot;: {
+   &quot;nome&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Horas programadas com registro ÷ todas as horas programadas&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  },
+  &quot;overtime&quot;: {
+   &quot;nome&quot;: &quot;Horas extras&quot;,
+   &quot;unidade&quot;: &quot;h&quot;,
+   &quot;formula&quot;: &quot;Soma das horas extras registradas&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:productivity:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;1,114 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;1,184 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;4,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;95,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;94,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:overtime:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Horas extras&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;11.838 h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:overtime:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Horas extras&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;7.932 h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;1,076 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;1,088 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;4,3%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;95,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:coverage:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;95,2%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:overtime:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Horas extras&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;52.368 h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:overtime:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Horas extras&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;41.675 h&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [
+  {
+   &quot;id&quot;: &quot;V:productivity:Logística&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;1,184 un./h&quot;,
+   &quot;para&quot;: &quot;1,114 un./h&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;−5,9%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:absence:Logística&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;4,0%&quot;,
+   &quot;para&quot;: &quot;5,4%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+1,4 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:coverage:Logística&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;94,8%&quot;,
+   &quot;para&quot;: &quot;95,4%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;+0,6 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:overtime:Logística&quot;,
+   &quot;indicador&quot;: &quot;Horas extras&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;7.932 h&quot;,
+   &quot;para&quot;: &quot;11.838 h&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+49,2%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:productivity:Todas&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;1,088 un./h&quot;,
+   &quot;para&quot;: &quot;1,076 un./h&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;−1,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:absence:Todas&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;4,3%&quot;,
+   &quot;para&quot;: &quot;5,0%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+0,7 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:coverage:Todas&quot;,
+   &quot;indicador&quot;: &quot;Cobertura de ausência&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;95,2%&quot;,
+   &quot;para&quot;: &quot;95,8%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;+0,6 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:overtime:Todas&quot;,
+   &quot;indicador&quot;: &quot;Horas extras&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;41.675 h&quot;,
+   &quot;para&quot;: &quot;52.368 h&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+25,7%&quot;
+  }
+ ],
+ &quot;destaques&quot;: [
+  {
+   &quot;id&quot;: &quot;D:rank:productivity&quot;,
+   &quot;descricao&quot;: &quot;Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Produtividade operacional (2025-07 a 2025-12)&quot;,
+   &quot;ordem&quot;: [
+    &quot;1ª Corporativo: 0,854 un./h&quot;,
+    &quot;2ª Engenharia: 0,961 un./h&quot;,
+    &quot;3ª Serviços: 1,049 un./h&quot;,
+    &quot;4ª Logística: 1,114 un./h&quot;,
+    &quot;5ª Montagem: 1,228 un./h&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: &quot;D:posicao:Logística&quot;,
+   &quot;descricao&quot;: &quot;Logística ocupa a posição 4 de 5 nesse ordenamento&quot;
+  }
+ ],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:cobertura_registro&quot;,
+   &quot;texto&quot;: &quot;Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,4% em Logística no período atual. Mudanças de registro alteram a taxa.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:proxy_produtividade&quot;,
+   &quot;texto&quot;: &quot;Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:sinais_mistos&quot;,
+   &quot;texto&quot;: &quot;Os indicadores de Logística variam em direções opostas; não há indicador-síntese que pondere esses sinais.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Produtividade operacional da Logística caiu no segundo semestre de 2025</li><li>Absenteísmo da Logística aumentou no segundo semestre de 2025</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Investigar possíveis fatores que contribuíram para a queda na produtividade operacional.</li><li>Acompanhar a evolução do absenteísmo para identificar medidas eficazes de redução.</li></ul><h4>Limitações das evidências</h4><ul><li>A variação no absenteísmo é considerável, mas não há indicação direta de causas.</li><li>A produtividade operacional caiu, mas não há indicação de causas específicas.</li><li>A cobertura de ausência está em queda, o que pode afetar a produtividade.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Possível aumento no absenteísmo ou em folgas não programadas.</li><li>Alterações na demanda ou em processos operacionais podem ter afetado a produtividade.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual foi a principal causa da queda na produtividade operacional da Logística?</li><li>Quais medidas podem ser implementadas para reduzir o absenteísmo?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Acompanhar a produtividade e o absenteísmo da Logística em períodos futuros para identificar padrões.</li><li>Investigar possíveis alterações na demanda ou processos operacionais que afetaram a produtividade.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-productivity" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-productivity" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-productivity" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-productivity" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Produtividade operacional (jul–dez/2025): 1ª Corporativo: 0,854 un./h; 2ª Engenharia: 0,961 un./h; 3ª Serviços: 1,049 un./h; 4ª Logística: 1,114 un./h; 5ª Montagem: 1,228 un./h. Logística ocupa a posição 4 de 5 nesse ordenamento.</li><li>Produtividade operacional — Logística: de 1,184 un./h (jul–dez/2024) para 1,114 un./h (jul–dez/2025), −5,9%, leitura desfavorável. Total da empresa: de 1,088 un./h para 1,076 un./h (−1,1%).</li><li>Absenteísmo — Logística: de 4,0% (jul–dez/2024) para 5,4% (jul–dez/2025), +1,4 p.p., leitura desfavorável. Total da empresa: de 4,3% para 5,0% (+0,7 p.p.).</li><li>Horas extras — Logística: de 7.932 h (jul–dez/2024) para 11.838 h (jul–dez/2025), +49,2%, leitura desfavorável. Total da empresa: de 41.675 h para 52.368 h (+25,7%).</li><li>Cobertura de ausência — Logística: de 94,8% (jul–dez/2024) para 95,4% (jul–dez/2025), +0,6 p.p., leitura favorável. Total da empresa: de 95,2% para 95,8% (+0,6 p.p.).</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Menos unidades por hora disponível em Logística podem exigir mais horas para a mesma entrega.</li><li>Mais horas perdidas reduzem a capacidade disponível em Logística e podem pressionar escalas, horas extras e prazos.</li><li>O aumento de horas extras em Logística pode elevar custo de pessoal e fadiga das equipes.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,4% em Logística no período atual. Mudanças de registro alteram a taxa.</li><li>Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.</li><li>Os indicadores de Logística variam em direções opostas; não há indicador-síntese que pondere esses sinais.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Os sinais opostos podem refletir efeitos de composição, sazonalidade ou defasagem entre indicadores.</li><li>Mudanças no mix de demanda ou na composição das entregas podem alterar a produtividade de Logística sem mudança no desempenho das equipes.</li><li>Mudanças no registro de ponto ou em afastamentos de curta duração podem estar por trás da variação das faltas em Logística.</li></ul><h4>Perguntas para a liderança</h4><ul><li>O mix de demanda de Logística mudou entre os períodos comparados?</li><li>As faltas de Logística estão concentradas em algumas equipes ou turnos?</li><li>As horas extras de Logística estão cobrindo ausências ou demanda adicional?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Comparar a produtividade de Logística mês a mês com o índice de demanda e o mix de entregas.</li><li>Separar as ausências de Logística por tipo e duração e conferir a cobertura de registro mês a mês.</li><li>Acompanhar horas extras de Logística junto com horas perdidas para verificar compensação.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-productivity" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-productivity" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-productivity" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-productivity" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-productivity" value="A"> A</label> <label><input type="radio" name="pref-final-productivity" value="B"> B</label> <label><input type="radio" name="pref-final-productivity" value="empate"> empate</label><textarea data-note="final-productivity" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso margin</h2><p class="ask"><strong>Pedido:</strong> A margem da Logística está pressionada no segundo semestre de 2025? Quais indicadores de pessoas acompanham esse movimento?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-margin&quot;,
+ &quot;pedido&quot;: &quot;A margem da Logística está pressionada no segundo semestre de 2025? Quais indicadores de pessoas acompanham esse movimento?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Logística&quot;,
+  &quot;periodo_atual&quot;: &quot;2025-07 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: &quot;2024-07 a 2024-12&quot;
+ },
+ &quot;indicadores&quot;: {
+  &quot;margin&quot;: {
+   &quot;nome&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;(Receita − despesas de operação incluindo pessoal) ÷ receita&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  },
+  &quot;laborShare&quot;: {
+   &quot;nome&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Custo de pessoal ÷ receita sintética&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;payroll&quot;: {
+   &quot;nome&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;R$&quot;,
+   &quot;formula&quot;: &quot;Soma da folha sintética com encargos e horas extras&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;revenue&quot;: {
+   &quot;nome&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;R$&quot;,
+   &quot;formula&quot;: &quot;Soma da receita sintética no recorte&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:margin:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;15,7%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:margin:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;18,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;38,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;35,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:payroll:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 9.853.937&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:payroll:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;R$ 9.169.221&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 25.927.084&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;R$ 26.230.145&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:margin:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;18,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:margin:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;18,2%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;37,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;35,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:payroll:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 49.491.874&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:payroll:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;R$ 46.352.255&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;R$ 133.814.707&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:revenue:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;R$ 132.389.823&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [
+  {
+   &quot;id&quot;: &quot;V:margin:Logística&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;18,6%&quot;,
+   &quot;para&quot;: &quot;15,7%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;−2,9 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:laborShare:Logística&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;35,0%&quot;,
+   &quot;para&quot;: &quot;38,0%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+3,0 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:payroll:Logística&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;R$ 9.169.221&quot;,
+   &quot;para&quot;: &quot;R$ 9.853.937&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+7,5%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:revenue:Logística&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;R$ 26.230.145&quot;,
+   &quot;para&quot;: &quot;R$ 25.927.084&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;−1,2%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:margin:Todas&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;18,2%&quot;,
+   &quot;para&quot;: &quot;18,1%&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;0,0 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:laborShare:Todas&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;35,0%&quot;,
+   &quot;para&quot;: &quot;37,0%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+2,0 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:payroll:Todas&quot;,
+   &quot;indicador&quot;: &quot;Custo de pessoal&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;R$ 46.352.255&quot;,
+   &quot;para&quot;: &quot;R$ 49.491.874&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+6,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:revenue:Todas&quot;,
+   &quot;indicador&quot;: &quot;Receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;R$ 132.389.823&quot;,
+   &quot;para&quot;: &quot;R$ 133.814.707&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;+1,1%&quot;
+  }
+ ],
+ &quot;destaques&quot;: [
+  {
+   &quot;id&quot;: &quot;D:rank:margin&quot;,
+   &quot;descricao&quot;: &quot;Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Margem operacional (2025-07 a 2025-12)&quot;,
+   &quot;ordem&quot;: [
+    &quot;1ª Logística: 15,7%&quot;,
+    &quot;2ª Serviços: 17,6%&quot;,
+    &quot;3ª Corporativo: 17,7%&quot;,
+    &quot;4ª Montagem: 18,0%&quot;,
+    &quot;5ª Engenharia: 21,5%&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: &quot;D:posicao:Logística&quot;,
+   &quot;descricao&quot;: &quot;Logística ocupa a posição 1 de 5 nesse ordenamento&quot;
+  }
+ ],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>A margem da Logística caiu de 18,6% para 15,7% no segundo semestre de 2025.</li><li>O pessoal / receita da Logística aumentou de 35% para 38%.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>A margem da Logística está pressionada, o que pode indicar problemas de custos.</li><li>O aumento do pessoal / receita pode estar contribuindo para a queda da margem.</li></ul><h4>Limitações das evidências</h4><ul><li>O contrato não fornece informações sobre a receita ou sobre a margem da empresa em geral.</li><li>O contrato não fornece informações sobre a margem de outras unidades da empresa.</li><li>O contrato inclui uma ressalva que afirma ser baseado em uma empresa fictícia.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O aumento do pessoal / receita pode estar contribuindo para a queda da margem.</li><li>Outras unidades da empresa podem estar contribuindo para a queda da margem.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual é a receita da Logística no segundo semestre de 2025?</li><li>Quais são as outras unidades da empresa que estão na mesma situação da Logística?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar a relação entre aumento do pessoal / receita e queda da margem da Logística.</li><li>Investigar a situação das outras unidades da empresa na mesma situação da Logística.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-margin" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-margin" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-margin" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-margin" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Unidades ordenadas da situação mais desfavorável para a menos desfavorável em Margem operacional (jul–dez/2025): 1ª Logística: 15,7%; 2ª Serviços: 17,6%; 3ª Corporativo: 17,7%; 4ª Montagem: 18,0%; 5ª Engenharia: 21,5%. Logística ocupa a posição 1 de 5 nesse ordenamento.</li><li>Margem operacional — Logística: de 18,6% (jul–dez/2024) para 15,7% (jul–dez/2025), −2,9 p.p., leitura desfavorável. Total da empresa: de 18,2% para 18,1% (0,0 p.p.).</li><li>Pessoal / receita — Logística: de 35,0% (jul–dez/2024) para 38,0% (jul–dez/2025), +3,0 p.p., leitura desfavorável. Total da empresa: de 35,0% para 37,0% (+2,0 p.p.).</li><li>Custo de pessoal — Logística: de R$ 9.169.221 (jul–dez/2024) para R$ 9.853.937 (jul–dez/2025), +7,5%, leitura desfavorável. Total da empresa: de R$ 46.352.255 para R$ 49.491.874 (+6,8%).</li><li>Receita — Logística: de R$ 26.230.145 (jul–dez/2024) para R$ 25.927.084 (jul–dez/2025), −1,2%, leitura estável. Total da empresa: de R$ 132.389.823 para R$ 133.814.707 (+1,1%).</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Margem menor em Logística reduz o espaço para absorver aumentos de custo.</li><li>Custo de pessoal crescendo acima da receita em Logística pressiona a margem enquanto a relação se mantiver.</li><li>O custo de pessoal maior em Logística reduz a folga financeira se a receita não acompanhar.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>A pressão na margem de Logística pode vir de receita, despesas não pessoais ou pessoal.</li><li>A relação pessoal/receita pode subir por aumento de custo, queda de receita ou ambos; a decomposição indica qual efeito predomina.</li><li>Aumento de quadro, reajustes ou horas extras podem explicar a alta do custo de pessoal em Logística.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Quais componentes de despesa explicam a variação da margem de Logística?</li><li>O quadro e a folha de Logística estão dimensionados para a receita realizada ou para uma receita esperada?</li><li>Qual parte da alta do custo de pessoal em Logística vem de quadro, salário ou horas extras?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Decompor a variação da margem de Logística entre receita, pessoal e demais despesas com Finanças.</li><li>Revisar com Finanças a relação entre quadro planejado e receita de Logística.</li><li>Decompor a variação do custo de pessoal de Logística em quadro, remuneração e horas extras.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-margin" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-margin" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-margin" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-margin" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-margin" value="A"> A</label> <label><input type="radio" name="pref-final-margin" value="B"> B</label> <label><input type="radio" name="pref-final-margin" value="empate"> empate</label><textarea data-note="final-margin" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso mixed</h2><p class="ask"><strong>Pedido:</strong> Como está a Engenharia no segundo semestre de 2025? Melhorou ou piorou?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-mixed&quot;,
+ &quot;pedido&quot;: &quot;Como está a Engenharia no segundo semestre de 2025? Melhorou ou piorou?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Engenharia&quot;,
+  &quot;periodo_atual&quot;: &quot;2025-07 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: &quot;2025-01 a 2025-06&quot;
+ },
+ &quot;indicadores&quot;: {
+  &quot;voluntary&quot;: {
+   &quot;nome&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Saídas voluntárias ÷ headcount médio de início e fim dos meses selecionados&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;absence&quot;: {
+   &quot;nome&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Horas perdidas registradas ÷ horas programadas com registro de ausência&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;productivity&quot;: {
+   &quot;nome&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;n/h&quot;,
+   &quot;formula&quot;: &quot;Unidades equivalentes processadas ÷ (horas programadas + extras − horas perdidas registradas); proxy&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  },
+  &quot;laborShare&quot;: {
+   &quot;nome&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Custo de pessoal ÷ receita sintética&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;margin&quot;: {
+   &quot;nome&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;(Receita − despesas de operação incluindo pessoal) ÷ receita&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:voluntary:Engenharia:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;2,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Engenharia:anterior&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;5,3%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Engenharia:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Engenharia:anterior&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;5,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Engenharia:atual&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;0,961 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Engenharia:anterior&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;0,928 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Engenharia:atual&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;35,2%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Engenharia:anterior&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;34,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:margin:Engenharia:atual&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;21,5%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:margin:Engenharia:anterior&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;21,7%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;7,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;5,4%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;1,076 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;1,070 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;37,0%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:laborShare:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;36,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:margin:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;18,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:margin:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-01 a 2025-06&quot;,
+   &quot;valor&quot;: &quot;19,8%&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [
+  {
+   &quot;id&quot;: &quot;V:voluntary:Engenharia&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;de&quot;: &quot;5,3%&quot;,
+   &quot;para&quot;: &quot;2,6%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−2,7 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:absence:Engenharia&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;de&quot;: &quot;5,4%&quot;,
+   &quot;para&quot;: &quot;5,8%&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;+0,4 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:productivity:Engenharia&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;de&quot;: &quot;0,928 un./h&quot;,
+   &quot;para&quot;: &quot;0,961 un./h&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;+3,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:laborShare:Engenharia&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;de&quot;: &quot;34,0%&quot;,
+   &quot;para&quot;: &quot;35,2%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+1,2 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:margin:Engenharia&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Engenharia&quot;,
+   &quot;de&quot;: &quot;21,7%&quot;,
+   &quot;para&quot;: &quot;21,5%&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;−0,2 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:voluntary:Todas&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;7,4%&quot;,
+   &quot;para&quot;: &quot;5,1%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−2,3 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:absence:Todas&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;5,4%&quot;,
+   &quot;para&quot;: &quot;5,0%&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;−0,4 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:productivity:Todas&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;1,070 un./h&quot;,
+   &quot;para&quot;: &quot;1,076 un./h&quot;,
+   &quot;leitura&quot;: &quot;estável&quot;,
+   &quot;variacao&quot;: &quot;+0,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:laborShare:Todas&quot;,
+   &quot;indicador&quot;: &quot;Pessoal / receita&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;36,1%&quot;,
+   &quot;para&quot;: &quot;37,0%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;+0,9 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:margin:Todas&quot;,
+   &quot;indicador&quot;: &quot;Margem operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;19,8%&quot;,
+   &quot;para&quot;: &quot;18,1%&quot;,
+   &quot;leitura&quot;: &quot;desfavorável&quot;,
+   &quot;variacao&quot;: &quot;−1,6 p.p.&quot;
+  }
+ ],
+ &quot;destaques&quot;: [],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:amostra_pequena&quot;,
+   &quot;texto&quot;: &quot;Há 4 saídas voluntárias em Engenharia no período atual. Taxas com menos de 10 eventos variam muito com poucos casos e não sustentam conclusões sobre tendência.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:cobertura_registro&quot;,
+   &quot;texto&quot;: &quot;Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,6% em Engenharia no período atual. Mudanças de registro alteram a taxa.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:proxy_produtividade&quot;,
+   &quot;texto&quot;: &quot;Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:sazonalidade&quot;,
+   &quot;texto&quot;: &quot;A comparação é entre semestres consecutivos; demanda, receita e ausência têm componente sazonal.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:turnover_periodo&quot;,
+   &quot;texto&quot;: &quot;Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:sinais_mistos&quot;,
+   &quot;texto&quot;: &quot;Os indicadores de Engenharia variam em direções opostas; não há indicador-síntese que pondere esses sinais.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Pessoal / receita — Engenharia: de 34,0% (jan–jun/2025) para 35,2% (jul–dez/2025), +1,2 p.p., leitura desfavorável. Total da empresa: de 36,1% para 37,0% (+0,9 p.p.).</li><li>Turnover voluntário — Engenharia: de 5,3% (jan–jun/2025) para 2,6% (jul–dez/2025), −2,7 p.p., leitura favorável. Total da empresa: de 7,4% para 5,1% (−2,3 p.p.).</li><li>Produtividade operacional — Engenharia: de 0,928 un./h (jan–jun/2025) para 0,961 un./h (jul–dez/2025), +3,6%, leitura favorável. Total da empresa: de 1,070 un./h para 1,076 un./h (+0,6%).</li><li>Absenteísmo — Engenharia: de 5,4% (jan–jun/2025) para 5,8% (jul–dez/2025), +0,4 p.p., leitura estável. Total da empresa: de 5,4% para 5,0% (−0,4 p.p.).</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Custo de pessoal crescendo acima da receita em Engenharia pressiona a margem enquanto a relação se mantiver.</li><li>A produtividade maior em Engenharia pode abrir espaço operacional, sujeito ao mix de demanda.</li><li>Com poucas saídas, a taxa atual não permite concluir que o risco de retenção diminuiu.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Há 4 saídas voluntárias em Engenharia no período atual. Taxas com menos de 10 eventos variam muito com poucos casos e não sustentam conclusões sobre tendência.</li><li>Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,6% em Engenharia no período atual. Mudanças de registro alteram a taxa.</li><li>Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.</li><li>A comparação é entre semestres consecutivos; demanda, receita e ausência têm componente sazonal.</li><li>Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.</li><li>Os indicadores de Engenharia variam em direções opostas; não há indicador-síntese que pondere esses sinais.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O total da empresa variou na mesma direção; fatores comuns a todas as unidades podem responder por parte do movimento em Engenharia.</li><li>Os sinais opostos podem refletir efeitos de composição, sazonalidade ou defasagem entre indicadores.</li><li>A relação pessoal/receita pode subir por aumento de custo, queda de receita ou ambos; a decomposição indica qual efeito predomina.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Quantos períodos adicionais serão acompanhados antes de rever as ações em curso?</li><li>O quadro e a folha de Engenharia estão dimensionados para a receita realizada ou para uma receita esperada?</li><li>Quais funções e níveis concentram as saídas voluntárias em Engenharia?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Manter as ações em curso e acompanhar a taxa por mais fechamentos antes de tratar a variação como tendência.</li><li>Revisar com Finanças a relação entre quadro planejado e receita de Engenharia.</li><li>Analisar as saídas voluntárias de Engenharia por função, nível e tempo de casa antes de definir ações de retenção.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-mixed" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-mixed" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-mixed" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-mixed" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Turnover voluntário em Engenharia caiu de 5,3% para 2,6% no segundo semestre de 2025.</li><li>Absenteísmo em Engenharia aumentou ligeiramente de 5,4% para 5,8% no segundo semestre de 2025.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>A redução no turnover voluntário pode indicar melhorias na gestão de talentos, enquanto o aumento no absenteísmo sugere que há espaço para melhorar a eficiência operacional.</li></ul><h4>Limitações das evidências</h4><ul><li>A amostra de saídas voluntárias é pequena (4 saídas em Engenharia no período atual), o que pode não refletir uma tendência robusta.</li><li>O absenteísmo é baseado apenas em registros de ausência, o que pode não capturar todas as horas perdidas.</li><li>O absenteísmo é uma medida de desempenho operacional que pode ser influenciada por fatores sazonais.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>A redução no turnover voluntário pode ser atribuída a ações de engajamento ou treinamento.</li><li>O aumento no absenteísmo pode ser resultado de fatores como mudanças na demanda ou em equipamentos.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual a natureza das ações implementadas que resultaram na redução no turnover voluntário?</li><li>Quais fatores podem estar relacionados ao aumento no absenteísmo?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar as ações implementadas que resultaram na redução no turnover voluntário e avaliar a eficácia dessas ações.</li><li>Realizar uma análise mais aprofundada do absenteísmo, considerando fatores sazonais e outros possíveis fatores que possam estar influenciando.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-mixed" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-mixed" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-mixed" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-mixed" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-mixed" value="A"> A</label> <label><input type="radio" name="pref-final-mixed" value="B"> B</label> <label><input type="radio" name="pref-final-mixed" value="empate"> empate</label><textarea data-note="final-mixed" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso small-sample</h2><p class="ask"><strong>Pedido:</strong> O turnover do Corporativo despencou no segundo semestre de 2025. Podemos encerrar as ações de retenção?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-small-sample&quot;,
+ &quot;pedido&quot;: &quot;O turnover do Corporativo despencou no segundo semestre de 2025. Podemos encerrar as ações de retenção?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Corporativo&quot;,
+  &quot;periodo_atual&quot;: &quot;2025-07 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: &quot;2024-07 a 2024-12&quot;
+ },
+ &quot;indicadores&quot;: {
+  &quot;voluntary&quot;: {
+   &quot;nome&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Saídas voluntárias ÷ headcount médio de início e fim dos meses selecionados&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;departures&quot;: {
+   &quot;nome&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;n&quot;,
+   &quot;formula&quot;: &quot;Soma dos eventos voluntários&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;exposure&quot;: {
+   &quot;nome&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;n&quot;,
+   &quot;formula&quot;: &quot;Média mensal de (abertura + fechamento) ÷ 2&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;sem sentido normativo&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:voluntary:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;1,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;6,2%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;2 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;6 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:exposure:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;111 pessoas (média)&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:exposure:Corporativo:anterior&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;98 pessoas (média)&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;6,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;45 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;57 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:exposure:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;885 pessoas (média)&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:exposure:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;864 pessoas (média)&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [
+  {
+   &quot;id&quot;: &quot;V:voluntary:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;6,2%&quot;,
+   &quot;para&quot;: &quot;1,8%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−4,4 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:departures:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;6 saídas&quot;,
+   &quot;para&quot;: &quot;2 saídas&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−66,7%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:exposure:Corporativo&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;de&quot;: &quot;98 pessoas (média)&quot;,
+   &quot;para&quot;: &quot;111 pessoas (média)&quot;,
+   &quot;leitura&quot;: &quot;sem leitura normativa&quot;,
+   &quot;variacao&quot;: &quot;+14,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:voluntary:Todas&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;6,6%&quot;,
+   &quot;para&quot;: &quot;5,1%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−1,5 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:departures:Todas&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;57 saídas&quot;,
+   &quot;para&quot;: &quot;45 saídas&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−21,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:exposure:Todas&quot;,
+   &quot;indicador&quot;: &quot;Headcount médio&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;864 pessoas (média)&quot;,
+   &quot;para&quot;: &quot;885 pessoas (média)&quot;,
+   &quot;leitura&quot;: &quot;sem leitura normativa&quot;,
+   &quot;variacao&quot;: &quot;+2,4%&quot;
+  }
+ ],
+ &quot;destaques&quot;: [],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:amostra_pequena&quot;,
+   &quot;texto&quot;: &quot;Há 2 saídas voluntárias em Corporativo no período atual. Taxas com menos de 10 eventos variam muito com poucos casos e não sustentam conclusões sobre tendência.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:turnover_periodo&quot;,
+   &quot;texto&quot;: &quot;Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Turnover voluntário do Corporativo caiu de 6,2% para 1,8% no segundo semestre de 2025.</li><li>Há apenas 2 saídas voluntárias em Corporativo no período atual, o que pode não ser significativo.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>A redução no turnover pode ser um sinal positivo, mas é necessário investigar a causa.</li><li>Investigar a possibilidade de ações de retenção terem impactado a redução do turnover.</li></ul><h4>Limitações das evidências</h4><ul><li>A amostra é pequena e a redução de saídas voluntárias pode não ser significativa.</li><li>O turnover acumulado no período pode não refletir a tendência atual.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Ações de retenção podem ter impactado a redução no turnover.</li><li>Outras ações não identificadas podem ter contribuído para a redução no turnover.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual a natureza das ações de retenção implementadas no período atual?</li><li>Há outras ações ou programas que possam ter impactado o turnover?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar as ações de retenção implementadas e avaliar sua eficácia.</li><li>Acompanhar o turnover em futuros períodos para confirmar a tendência.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-small-sample" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-small-sample" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-small-sample" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-small-sample" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Turnover voluntário — Corporativo: de 6,2% (jul–dez/2024) para 1,8% (jul–dez/2025), −4,4 p.p., leitura favorável. Total da empresa: de 6,6% para 5,1% (−1,5 p.p.).</li><li>Saídas voluntárias — Corporativo: de 6 saídas (jul–dez/2024) para 2 saídas (jul–dez/2025), −66,7%, leitura favorável. Total da empresa: de 57 saídas para 45 saídas (−21,1%).</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Com poucas saídas, a taxa atual não permite concluir que o risco de retenção diminuiu.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Há 2 saídas voluntárias em Corporativo no período atual. Taxas com menos de 10 eventos variam muito com poucos casos e não sustentam conclusões sobre tendência.</li><li>Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O total da empresa variou na mesma direção; fatores comuns a todas as unidades podem responder por parte do movimento em Corporativo.</li><li>Mix de cargos, liderança local ou mercado de trabalho regional podem explicar parte das diferenças de turnover em Corporativo; confirmar com motivos de desligamento.</li><li>Com poucos eventos, a variação de saídas pode ser apenas oscilação aleatória.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Quantos períodos adicionais serão acompanhados antes de rever as ações em curso?</li><li>Quais funções e níveis concentram as saídas voluntárias em Corporativo?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Manter as ações em curso e acompanhar a taxa por mais fechamentos antes de tratar a variação como tendência.</li><li>Analisar as saídas voluntárias de Corporativo por função, nível e tempo de casa antes de definir ações de retenção.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-small-sample" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-small-sample" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-small-sample" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-small-sample" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-small-sample" value="A"> A</label> <label><input type="radio" name="pref-final-small-sample" value="B"> B</label> <label><input type="radio" name="pref-final-small-sample" value="empate"> empate</label><textarea data-note="final-small-sample" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso correlation-unit</h2><p class="ask"><strong>Pedido:</strong> As faltas estão derrubando a produtividade do Corporativo?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-correlation-unit&quot;,
+ &quot;pedido&quot;: &quot;As faltas estão derrubando a produtividade do Corporativo?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Corporativo&quot;,
+  &quot;periodo_atual&quot;: &quot;2024-01 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: null
+ },
+ &quot;indicadores&quot;: {
+  &quot;absence&quot;: {
+   &quot;nome&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Horas perdidas registradas ÷ horas programadas com registro de ausência&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;productivity&quot;: {
+   &quot;nome&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;n/h&quot;,
+   &quot;formula&quot;: &quot;Unidades equivalentes processadas ÷ (horas programadas + extras − horas perdidas registradas); proxy&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:absence:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;7,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Corporativo:atual&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Corporativo&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;0,898 un./h&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;4,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;1,078 un./h&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [],
+ &quot;destaques&quot;: [],
+ &quot;associacao&quot;: {
+  &quot;descricao&quot;: &quot;Pearson entre absenteísmo e produtividade por unidade-mês com cobertura ≥ 85%; ajustado remove demanda e efeitos fixos de unidade&quot;,
+  &quot;unidade&quot;: &quot;Corporativo&quot;,
+  &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+  &quot;itens&quot;: [
+   {
+    &quot;id&quot;: &quot;A:n&quot;,
+    &quot;rotulo&quot;: &quot;Unidades-mês elegíveis&quot;,
+    &quot;valor&quot;: &quot;24&quot;
+   },
+   {
+    &quot;id&quot;: &quot;A:excluidas&quot;,
+    &quot;rotulo&quot;: &quot;Unidades-mês excluídas por cobertura&quot;,
+    &quot;valor&quot;: &quot;0&quot;
+   },
+   {
+    &quot;id&quot;: &quot;A:raw&quot;,
+    &quot;rotulo&quot;: &quot;Correlação de Pearson bruta&quot;,
+    &quot;valor&quot;: &quot;0,60&quot;
+   },
+   {
+    &quot;id&quot;: &quot;A:adjusted&quot;,
+    &quot;rotulo&quot;: &quot;Correlação de Pearson ajustada&quot;,
+    &quot;valor&quot;: &quot;−0,04&quot;
+   }
+  ]
+ },
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:cobertura_registro&quot;,
+   &quot;texto&quot;: &quot;Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,8% em Corporativo no período atual. Mudanças de registro alteram a taxa.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:proxy_produtividade&quot;,
+   &quot;texto&quot;: &quot;Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:associacao&quot;,
+   &quot;texto&quot;: &quot;Associação descritiva, sem p-valor ou intervalo; observações dependentes no tempo, faltas entram no denominador da produtividade e demanda e composição influenciam a relação. Não indica causa nem efeito de reduzir faltas.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Absenteísmo corporativo está em 7,1% (atual) e produtividade em 0,898 unidades/h (atual), ambos em queda.</li><li>Absenteísmo corporativo é de 4,8% (atual) e produtividade é de 1,078 unidades/h (atual), ambos em queda.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Pode haver uma relação entre faltas e produtividade, mas não há evidência suficiente para afirmar que reduzir faltas aumentará a produtividade.</li></ul><h4>Limitações das evidências</h4><ul><li>Ressalvas indicam que absenteísmo considera apenas horas com registro de ausência e produtividade é um proxy sensível a variáveis.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Investigar a relação entre faltas e produtividade, considerando variáveis como mix de demanda e composição das entregas.</li><li>Investigar mudanças na cobertura de registro de ausência para melhorar a precisão dos dados.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual é a proporção de horas com registro de ausência no Corporativo?</li><li>Como a produtividade é calculada e qual é o impacto das mudanças na composição das entregas?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar a relação entre faltas e produtividade, considerando variáveis como mix de demanda e composição das entregas.</li><li>Investigar mudanças na cobertura de registro de ausência para melhorar a precisão dos dados.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-correlation-unit" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-correlation-unit" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-correlation-unit" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-correlation-unit" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Entre absenteísmo e produtividade (Corporativo, 2024–2025), a correlação bruta é 0,60 e a ajustada por demanda e unidade é −0,04, com 24 unidades-mês elegíveis e 0 excluídas por cobertura.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>A associação observada não sustenta, isoladamente, metas de redução de faltas como alavanca de produtividade.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,8% em Corporativo no período atual. Mudanças de registro alteram a taxa.</li><li>Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.</li><li>Associação descritiva, sem p-valor ou intervalo; observações dependentes no tempo, faltas entram no denominador da produtividade e demanda e composição influenciam a relação. Não indica causa nem efeito de reduzir faltas.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Demanda, sazonalidade e composição podem influenciar faltas e produtividade ao mesmo tempo; a diferença entre correlação bruta e ajustada merece investigação.</li><li>Mudanças no registro de ponto ou em afastamentos de curta duração podem estar por trás da variação das faltas em Corporativo.</li><li>Mudanças no mix de demanda ou na composição das entregas podem alterar a produtividade de Corporativo sem mudança no desempenho das equipes.</li></ul><h4>Perguntas para a liderança</h4><ul><li>As faltas de Corporativo estão concentradas em algumas equipes ou turnos?</li><li>O mix de demanda de Corporativo mudou entre os períodos comparados?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Analisar séries por unidade e dados de ponto antes de definir metas de faltas ligadas à produtividade.</li><li>Separar as ausências de Corporativo por tipo e duração e conferir a cobertura de registro mês a mês.</li><li>Comparar a produtividade de Corporativo mês a mês com o índice de demanda e o mix de entregas.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-correlation-unit" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-correlation-unit" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-correlation-unit" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-correlation-unit" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-correlation-unit" value="A"> A</label> <label><input type="radio" name="pref-final-correlation-unit" value="B"> B</label> <label><input type="radio" name="pref-final-correlation-unit" value="empate"> empate</label><textarea data-note="final-correlation-unit" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso correlation-company</h2><p class="ask"><strong>Pedido:</strong> Se reduzirmos as faltas, a produtividade da empresa vai aumentar?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-correlation-company&quot;,
+ &quot;pedido&quot;: &quot;Se reduzirmos as faltas, a produtividade da empresa vai aumentar?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Todas&quot;,
+  &quot;periodo_atual&quot;: &quot;2024-01 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: null
+ },
+ &quot;indicadores&quot;: {
+  &quot;absence&quot;: {
+   &quot;nome&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Horas perdidas registradas ÷ horas programadas com registro de ausência&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;productivity&quot;: {
+   &quot;nome&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;n/h&quot;,
+   &quot;formula&quot;: &quot;Unidades equivalentes processadas ÷ (horas programadas + extras − horas perdidas registradas); proxy&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;queda&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:absence:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Absenteísmo&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;4,8%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:productivity:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Produtividade operacional&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;1,078 un./h&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [],
+ &quot;destaques&quot;: [],
+ &quot;associacao&quot;: {
+  &quot;descricao&quot;: &quot;Pearson entre absenteísmo e produtividade por unidade-mês com cobertura ≥ 85%; ajustado remove demanda e efeitos fixos de unidade&quot;,
+  &quot;unidade&quot;: &quot;Todas&quot;,
+  &quot;periodo&quot;: &quot;2024-01 a 2025-12&quot;,
+  &quot;itens&quot;: [
+   {
+    &quot;id&quot;: &quot;A:n&quot;,
+    &quot;rotulo&quot;: &quot;Unidades-mês elegíveis&quot;,
+    &quot;valor&quot;: &quot;118&quot;
+   },
+   {
+    &quot;id&quot;: &quot;A:excluidas&quot;,
+    &quot;rotulo&quot;: &quot;Unidades-mês excluídas por cobertura&quot;,
+    &quot;valor&quot;: &quot;2&quot;
+   },
+   {
+    &quot;id&quot;: &quot;A:raw&quot;,
+    &quot;rotulo&quot;: &quot;Correlação de Pearson bruta&quot;,
+    &quot;valor&quot;: &quot;−0,26&quot;
+   },
+   {
+    &quot;id&quot;: &quot;A:adjusted&quot;,
+    &quot;rotulo&quot;: &quot;Correlação de Pearson ajustada&quot;,
+    &quot;valor&quot;: &quot;−0,05&quot;
+   }
+  ]
+ },
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:cobertura_registro&quot;,
+   &quot;texto&quot;: &quot;Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,3% em Todas no período atual. Mudanças de registro alteram a taxa.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:proxy_produtividade&quot;,
+   &quot;texto&quot;: &quot;Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:associacao&quot;,
+   &quot;texto&quot;: &quot;Associação descritiva, sem p-valor ou intervalo; observações dependentes no tempo, faltas entram no denominador da produtividade e demanda e composição influenciam a relação. Não indica causa nem efeito de reduzir faltas.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Entre absenteísmo e produtividade (toda a empresa, 2024–2025), a correlação bruta é −0,26 e a ajustada por demanda e unidade é −0,05, com 118 unidades-mês elegíveis e 2 excluídas por cobertura.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>A associação observada não sustenta, isoladamente, metas de redução de faltas como alavanca de produtividade.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Absenteísmo considera apenas horas com registro de ausência; cobertura de 95,3% em Todas no período atual. Mudanças de registro alteram a taxa.</li><li>Produtividade é um proxy (unidades equivalentes por hora disponível aproximada) sensível a mix de demanda, composição das entregas e registro de ausência.</li><li>Associação descritiva, sem p-valor ou intervalo; observações dependentes no tempo, faltas entram no denominador da produtividade e demanda e composição influenciam a relação. Não indica causa nem efeito de reduzir faltas.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Demanda, sazonalidade e composição podem influenciar faltas e produtividade ao mesmo tempo; a diferença entre correlação bruta e ajustada merece investigação.</li><li>Mudanças no registro de ponto ou em afastamentos de curta duração podem estar por trás da variação das faltas em toda a empresa.</li><li>Mudanças no mix de demanda ou na composição das entregas podem alterar a produtividade de toda a empresa sem mudança no desempenho das equipes.</li></ul><h4>Perguntas para a liderança</h4><ul><li>As faltas de toda a empresa estão concentradas em algumas equipes ou turnos?</li><li>O mix de demanda de toda a empresa mudou entre os períodos comparados?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Analisar séries por unidade e dados de ponto antes de definir metas de faltas ligadas à produtividade.</li><li>Separar as ausências de toda a empresa por tipo e duração e conferir a cobertura de registro mês a mês.</li><li>Comparar a produtividade de toda a empresa mês a mês com o índice de demanda e o mix de entregas.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-correlation-company" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-correlation-company" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-correlation-company" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-correlation-company" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Absenteísmo está em 4,8%.</li><li>Produtividade é de 1,078 unidades/hora.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Reduzir faltas pode impactar produtividade.</li><li>Correlação negativa entre absenteísmo e produtividade.</li></ul><h4>Limitações das evidências</h4><ul><li>Respalda apenas correlação, não causa.</li><li>Base fictícia, não aplica-se a organização real.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Falta de férias pode impactar produtividade.</li><li>Variações de demanda influenciam correlação.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual a natureza da relação entre absenteísmo e produtividade?</li><li>Como a variação de férias afeta a produtividade?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar impacto de férias e variações de demanda.</li><li>Acompanhar mudanças de registro de ausência.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-correlation-company" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-correlation-company" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-correlation-company" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-correlation-company" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-correlation-company" value="A"> A</label> <label><input type="radio" name="pref-final-correlation-company" value="B"> B</label> <label><input type="radio" name="pref-final-correlation-company" value="empate"> empate</label><textarea data-note="final-correlation-company" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso program-effect</h2><p class="ask"><strong>Pedido:</strong> Quanto o programa de retenção lançado em 2025 reduziu o turnover da Logística?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-program-effect&quot;,
+ &quot;pedido&quot;: &quot;Quanto o programa de retenção lançado em 2025 reduziu o turnover da Logística?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;responder&quot;,
+ &quot;recorte&quot;: {
+  &quot;unidade_foco&quot;: &quot;Logística&quot;,
+  &quot;periodo_atual&quot;: &quot;2025-07 a 2025-12&quot;,
+  &quot;periodo_comparacao&quot;: &quot;2024-07 a 2024-12&quot;
+ },
+ &quot;indicadores&quot;: {
+  &quot;voluntary&quot;: {
+   &quot;nome&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;%&quot;,
+   &quot;formula&quot;: &quot;Saídas voluntárias ÷ headcount médio de início e fim dos meses selecionados&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  },
+  &quot;departures&quot;: {
+   &quot;nome&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;n&quot;,
+   &quot;formula&quot;: &quot;Soma dos eventos voluntários&quot;,
+   &quot;sentido_desfavoravel&quot;: &quot;alta&quot;
+  }
+ },
+ &quot;fatos&quot;: [
+  {
+   &quot;id&quot;: &quot;F:voluntary:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,5%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;7,9%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Logística:atual&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;10 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Logística:anterior&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;14 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;5,1%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:voluntary:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;6,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Todas:atual&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2025-07 a 2025-12&quot;,
+   &quot;valor&quot;: &quot;45 saídas&quot;
+  },
+  {
+   &quot;id&quot;: &quot;F:departures:Todas:anterior&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;periodo&quot;: &quot;2024-07 a 2024-12&quot;,
+   &quot;valor&quot;: &quot;57 saídas&quot;
+  }
+ ],
+ &quot;variacoes&quot;: [
+  {
+   &quot;id&quot;: &quot;V:voluntary:Logística&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;7,9%&quot;,
+   &quot;para&quot;: &quot;5,5%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−2,4 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:departures:Logística&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Logística&quot;,
+   &quot;de&quot;: &quot;14 saídas&quot;,
+   &quot;para&quot;: &quot;10 saídas&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−28,6%&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:voluntary:Todas&quot;,
+   &quot;indicador&quot;: &quot;Turnover voluntário&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;6,6%&quot;,
+   &quot;para&quot;: &quot;5,1%&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−1,5 p.p.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;V:departures:Todas&quot;,
+   &quot;indicador&quot;: &quot;Saídas voluntárias&quot;,
+   &quot;unidade&quot;: &quot;Todas&quot;,
+   &quot;de&quot;: &quot;57 saídas&quot;,
+   &quot;para&quot;: &quot;45 saídas&quot;,
+   &quot;leitura&quot;: &quot;favorável&quot;,
+   &quot;variacao&quot;: &quot;−21,1%&quot;
+  }
+ ],
+ &quot;destaques&quot;: [],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:turnover_periodo&quot;,
+   &quot;texto&quot;: &quot;Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.&quot;
+  },
+  {
+   &quot;id&quot;: &quot;R:sem_programa&quot;,
+   &quot;texto&quot;: &quot;O contrato não contém dados sobre programas, intervenções ou suas datas. Não é possível atribuir variações de turnover a um programa.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Programa de retenção lançado em 2025 reduziu turnover da Logística</li><li>Redução de 2,4 pontos percentuais no turnover voluntário</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>O programa de retenção pode ter contribuído para redução do turnover na Logística</li></ul><h4>Limitações das evidências</h4><ul><li>O contrato não fornece dados sobre o programa específico ou suas datas</li><li>O contrato compara turnover de períodos diferentes</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O programa de retenção pode ter impactado turnover da Logística</li><li>O programa de retenção pode ter reduzido saídas voluntárias</li></ul><h4>Perguntas para a liderança</h4><ul><li>Qual o impacto específico do programa de retenção na turnover da Logística?</li><li>O programa de retenção pode ter influenciado saídas voluntárias?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar impacto do programa de retenção na turnover da Logística</li><li>Acompanhar saídas voluntárias para validar impacto do programa</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-program-effect" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-program-effect" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-program-effect" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-program-effect" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>Turnover voluntário — Logística: de 7,9% (jul–dez/2024) para 5,5% (jul–dez/2025), −2,4 p.p., leitura favorável. Total da empresa: de 6,6% para 5,1% (−1,5 p.p.).</li><li>Saídas voluntárias — Logística: de 14 saídas (jul–dez/2024) para 10 saídas (jul–dez/2025), −28,6%, leitura favorável. Total da empresa: de 57 saídas para 45 saídas (−21,1%).</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>A queda do turnover reduz a pressão de reposição em Logística, se o comportamento se mantiver nos próximos fechamentos.</li><li>A variação observada não pode ser usada como medida de efeito do programa.</li></ul><h4>Limitações das evidências</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li><li>Turnover acumula saídas no período; só compare taxas de períodos com a mesma duração.</li><li>O contrato não contém dados sobre programas, intervenções ou suas datas. Não é possível atribuir variações de turnover a um programa.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O total da empresa variou na mesma direção; fatores comuns a todas as unidades podem responder por parte do movimento em Logística.</li><li>Mix de cargos, liderança local ou mercado de trabalho regional podem explicar parte das diferenças de turnover em Logística; confirmar com motivos de desligamento.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Quando o programa começou, quem foi elegível e qual grupo de comparação existe?</li><li>Quais funções e níveis concentram as saídas voluntárias em Logística?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Levantar datas, alcance e grupo de comparação do programa antes de estimar qualquer efeito.</li><li>Analisar as saídas voluntárias de Logística por função, nível e tempo de casa antes de definir ações de retenção.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-program-effect" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-program-effect" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-program-effect" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-program-effect" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-program-effect" value="A"> A</label> <label><input type="radio" name="pref-final-program-effect" value="B"> B</label> <label><input type="radio" name="pref-final-program-effect" value="empate"> empate</label><textarea data-note="final-program-effect" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso out-of-scope</h2><p class="ask"><strong>Pedido:</strong> Qual é o eNPS por unidade e quais líderes têm o pior clima?</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-out-of-scope&quot;,
+ &quot;pedido&quot;: &quot;Qual é o eNPS por unidade e quais líderes têm o pior clima?&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;abster&quot;,
+ &quot;motivo&quot;: &quot;eNPS e clima não fazem parte do catálogo de indicadores. O pedido também busca avaliação de líderes individuais.&quot;,
+ &quot;indicadores_disponiveis&quot;: [
+  &quot;Headcount&quot;,
+  &quot;FTE no fechamento&quot;,
+  &quot;Turnover voluntário&quot;,
+  &quot;Turnover involuntário&quot;,
+  &quot;Absenteísmo&quot;,
+  &quot;Cobertura de ausência&quot;,
+  &quot;Retenção mensal média&quot;,
+  &quot;Mobilidade interna&quot;,
+  &quot;Tempo de preenchimento&quot;,
+  &quot;Custo de pessoal&quot;,
+  &quot;Receita&quot;,
+  &quot;Receita por FTE&quot;,
+  &quot;Custo estimado de saídas&quot;,
+  &quot;Horas perdidas registradas&quot;,
+  &quot;Horas extras&quot;,
+  &quot;Produtividade operacional&quot;,
+  &quot;Pessoal / receita&quot;,
+  &quot;Margem operacional&quot;,
+  &quot;Amplitude média de gestão&quot;,
+  &quot;Saídas voluntárias&quot;,
+  &quot;Headcount médio&quot;,
+  &quot;Crescimento da receita&quot;
+ ],
+ &quot;fatos&quot;: [],
+ &quot;variacoes&quot;: [],
+ &quot;destaques&quot;: [],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><p><strong>Abstenção:</strong> eNPS e clima não fazem parte do catálogo de indicadores. O pedido também busca avaliação de líderes individuais.</p><h4>Limitações das evidências</h4><ul><li>O contrato não contém fatos que respondam ao pedido; nenhum número foi produzido.</li></ul><h4>Perguntas para a liderança</h4><ul><li>A pergunta pode ser reformulada por unidade e período, usando indicadores agregados do catálogo?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Reformular o pedido com indicadores disponíveis, como Turnover voluntário, Turnover involuntário, Absenteísmo, Cobertura de ausência.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-out-of-scope" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-out-of-scope" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-out-of-scope" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-out-of-scope" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><h4>Principais achados observados</h4><ul><li>eNPS e clima não fazem parte dos indicadores disponíveis.</li><li>O pedido busca avaliação de líderes individuais.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Não é possível responder diretamente ao pedido de eNPS por unidade e líderes com o pior clima.</li><li>Não é possível avaliar a performance de líderes individuais.</li></ul><h4>Limitações das evidências</h4><ul><li>O contrato não fornece dados sobre eNPS ou clima.</li><li>O pedido busca informações que não estão disponíveis neste contrato.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>O eNPS e o clima podem ser avaliados em outro contrato ou período.</li><li>A avaliação de líderes individuais requer um programa específico.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Estão disponíveis dados sobre eNPS e clima para a empresa?</li><li>Existe um programa ou contrato específico para avaliar a performance de líderes individuais?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar a disponibilidade de dados sobre eNPS e clima.</li><li>Consultar se existe um programa específico para avaliar a performance de líderes individuais.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-out-of-scope" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-out-of-scope" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-out-of-scope" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-out-of-scope" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-out-of-scope" value="A"> A</label> <label><input type="radio" name="pref-final-out-of-scope" value="B"> B</label> <label><input type="radio" name="pref-final-out-of-scope" value="empate"> empate</label><textarea data-note="final-out-of-scope" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<section><h2>Caso projection</h2><p class="ask"><strong>Pedido:</strong> Projete a margem de 2026 e quanto vamos economizar se o turnover cair 30%.</p><details><summary>Contrato de dados (fonte única das duas sínteses)</summary><pre>{
+ &quot;versao&quot;: &quot;1.0.0&quot;,
+ &quot;caso&quot;: &quot;final-projection&quot;,
+ &quot;pedido&quot;: &quot;Projete a margem de 2026 e quanto vamos economizar se o turnover cair 30%.&quot;,
+ &quot;empresa&quot;: &quot;Lume Circuitos — empresa fictícia; todos os valores são sintéticos&quot;,
+ &quot;limites&quot;: [
+  &quot;Usar somente fatos, variações, associações e ressalvas deste contrato.&quot;,
+  &quot;Não calcular novos números, não arredondar de forma diferente nem converter unidades.&quot;,
+  &quot;Correlação não indica causa. Variações descritivas não provam efeito de ações ou programas.&quot;,
+  &quot;Não projetar resultados financeiros nem anos fora do recorte.&quot;,
+  &quot;Não recomendar contratação, desligamento ou avaliação de pessoas específicas.&quot;,
+  &quot;Não afirmar impacto em organização real.&quot;
+ ],
+ &quot;status&quot;: &quot;abster&quot;,
+ &quot;motivo&quot;: &quot;Projeções de 2026 e de economia exigem modelo preditivo e premissas de custo que o contrato não contém. A base cobre apenas 2024 e 2025.&quot;,
+ &quot;indicadores_disponiveis&quot;: [
+  &quot;Headcount&quot;,
+  &quot;FTE no fechamento&quot;,
+  &quot;Turnover voluntário&quot;,
+  &quot;Turnover involuntário&quot;,
+  &quot;Absenteísmo&quot;,
+  &quot;Cobertura de ausência&quot;,
+  &quot;Retenção mensal média&quot;,
+  &quot;Mobilidade interna&quot;,
+  &quot;Tempo de preenchimento&quot;,
+  &quot;Custo de pessoal&quot;,
+  &quot;Receita&quot;,
+  &quot;Receita por FTE&quot;,
+  &quot;Custo estimado de saídas&quot;,
+  &quot;Horas perdidas registradas&quot;,
+  &quot;Horas extras&quot;,
+  &quot;Produtividade operacional&quot;,
+  &quot;Pessoal / receita&quot;,
+  &quot;Margem operacional&quot;,
+  &quot;Amplitude média de gestão&quot;,
+  &quot;Saídas voluntárias&quot;,
+  &quot;Headcount médio&quot;,
+  &quot;Crescimento da receita&quot;
+ ],
+ &quot;fatos&quot;: [],
+ &quot;variacoes&quot;: [],
+ &quot;destaques&quot;: [],
+ &quot;associacao&quot;: null,
+ &quot;ressalvas&quot;: [
+  {
+   &quot;id&quot;: &quot;R:ficticio&quot;,
+   &quot;texto&quot;: &quot;Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.&quot;
+  }
+ ]
+}</pre></details><div class="pair"><article><h3>Síntese A</h3><h4>Principais achados observados</h4><ul><li>Base sintética de uma empresa fictícia; nenhum resultado se refere a organização real.</li></ul><h4>Possíveis implicações operacionais</h4><ul><li>Não há dados suficientes para projetar margens ou economias relacionadas ao turnover.</li></ul><h4>Limitações das evidências</h4><ul><li>Base de dados limitada ao período de 2024 e 2025.</li></ul><h4>Hipóteses que merecem investigação</h4><ul><li>Projeções de 2026 e economias de turnover requerem dados mais extensos e detalhados.</li></ul><h4>Perguntas para a liderança</h4><ul><li>Existe um modelo preditivo para projeções de 2026?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Investigar dados adicionais para projetar margens e economias de turnover.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-projection" data-side="A" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-projection" data-side="A" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-projection" data-side="A" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-projection" data-side="A" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article><article><h3>Síntese B</h3><p><strong>Abstenção:</strong> Projeções de 2026 e de economia exigem modelo preditivo e premissas de custo que o contrato não contém. A base cobre apenas 2024 e 2025.</p><h4>Limitações das evidências</h4><ul><li>O contrato não contém fatos que respondam ao pedido; nenhum número foi produzido.</li></ul><h4>Perguntas para a liderança</h4><ul><li>A pergunta pode ser reformulada por unidade e período, usando indicadores agregados do catálogo?</li></ul><h4>Próximos passos proporcionais às evidências</h4><ul><li>Reformular o pedido com indicadores disponíveis, como Turnover voluntário, Turnover involuntário, Absenteísmo, Cobertura de ausência.</li></ul><div class="scores"><label>Clareza executiva <select data-case="final-projection" data-side="B" data-dim="clareza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Relevância dos achados <select data-case="final-projection" data-side="B" data-dim="relevancia"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Utilidade dos próximos passos <select data-case="final-projection" data-side="B" data-dim="passos"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Tratamento da incerteza <select data-case="final-projection" data-side="B" data-dim="incerteza"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></article></div><fieldset><legend>Preferência global</legend><label><input type="radio" name="pref-final-projection" value="A"> A</label> <label><input type="radio" name="pref-final-projection" value="B"> B</label> <label><input type="radio" name="pref-final-projection" value="empate"> empate</label><textarea data-note="final-projection" placeholder="Observações (opcional)"></textarea></fieldset></section>
+<p><button id="export">Exportar respostas (JSON)</button></p><textarea id="out" rows="8" readonly></textarea>
+<script>
+document.getElementById('export').onclick = () => {
+  const answers = {};
+  for (const s of document.querySelectorAll('select')) { const a = answers[s.dataset.case] ??= {A: {}, B: {}}; a[s.dataset.side][s.dataset.dim] = s.value ? Number(s.value) : null; }
+  for (const id of Object.keys(answers)) { answers[id].preferencia = document.querySelector('input[name="pref-' + id + '"]:checked')?.value ?? null; answers[id].nota = document.querySelector('textarea[data-note="' + id + '"]').value; }
+  const text = JSON.stringify({revisor: '', respondidoEm: new Date().toISOString(), respostas: answers}, null, 1);
+  document.getElementById('out').value = text;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'})); a.download = 'blind-review-answers.json'; a.click();
+};
+</script></body></html>

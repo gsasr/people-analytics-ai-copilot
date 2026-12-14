@@ -1,0 +1,17 @@
+{
+ "preserved": true,
+ "preservedDetail": "site/ sem alteração (git diff vazio); tests/reference.py, tests/copilot.test.mjs (6/6) e scripts/evaluate.mjs (58/60 intenções, 24/24 recusas) reproduzem os resultados históricos.",
+ "reproducible": {
+  "qwen2.5:3b": false
+ },
+ "reproducibleDetail": "final-turnover, qwen2.5:3b, semente 11: reexecução fria após a avaliação gerou texto diferente do gravado; duas execuções seguidas com o mesmo estado do servidor geraram saídas idênticas entre si. A semente fixa não basta para reproduzir a saída entre sessões do Ollama.",
+ "ramBytes": {
+  "qwen2.5:3b": 2620821340,
+  "qwen2.5:1.5b": 1518275133
+ },
+ "ramDetail": "RSS do processo llama-server do Ollama com o modelo carregado, contexto de 8.192 tokens, medido com ps após a avaliação (a medição gravada durante a execução lia só o processo ollama serve e foi descartada).",
+ "modelSizes": {
+  "qwen2.5:3b": "1,9 GB",
+  "qwen2.5:1.5b": "986 MB"
+ }
+}

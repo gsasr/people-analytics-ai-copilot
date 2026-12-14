@@ -23,6 +23,7 @@ jobs:
           mkdir -p test-results
           python tests/reference.py > test-results/reference.json
           node --test tests/copilot.test.mjs
+          node --test tests/experiment.test.mjs
           node scripts/evaluate.mjs > test-results/deterministic.json
           python scripts/build_docs.py
       - run: |

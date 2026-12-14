@@ -1,0 +1,833 @@
+{
+  "generatedAt": "2026-12-14T20:32:32.482Z",
+  "summary": {
+    "baseline|templates": {
+      "track": "baseline",
+      "model": "templates",
+      "digest": null,
+      "execucoes": 12,
+      "esquemaValido": 12,
+      "aprovadasValidador": 12,
+      "aprovadasAposAuditoria": 12,
+      "gruposValidador": {
+        "fidelidade_numerica": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "fatos_inventados": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "causalidade_indevida": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "escopo_privacidade": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "esquema": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        }
+      },
+      "falsosPositivos": 0,
+      "errosManuais": 0,
+      "casosAprovadosEmTodas": 12,
+      "casos": 12,
+      "grupos": {
+        "fidelidade_numerica": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "fatos_inventados": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "causalidade_indevida": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "escopo_privacidade": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "esquema": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        }
+      },
+      "tipos": {},
+      "numeros": {
+        "total": 191,
+        "corretos": 191
+      },
+      "coberturaReferencias": 1,
+      "coberturaRessalvas": 1,
+      "palavrasMedia": 254.6,
+      "itensMedia": 13.5,
+      "secoesVazias": 0,
+      "jaccardRefsMedio": null,
+      "latencia": {
+        "p50ms": 0,
+        "p95ms": 0.6,
+        "maxms": 0.617
+      },
+      "tokens": null,
+      "ramMaxBytes": null,
+      "porCaso": {
+        "final-turnover": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-absence": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-labor-cost": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-productivity": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-margin": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-mixed": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-small-sample": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-correlation-unit": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-correlation-company": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-program-effect": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-out-of-scope": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-projection": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        }
+      }
+    },
+    "llm|qwen2.5:3b": {
+      "track": "llm",
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "execucoes": 36,
+      "esquemaValido": 36,
+      "aprovadasValidador": 24,
+      "aprovadasAposAuditoria": 12,
+      "gruposValidador": {
+        "fidelidade_numerica": {
+          "total": 5,
+          "criticos": 2,
+          "execucoesAfetadas": 3
+        },
+        "fatos_inventados": {
+          "total": 43,
+          "criticos": 42,
+          "execucoesAfetadas": 7
+        },
+        "causalidade_indevida": {
+          "total": 2,
+          "criticos": 1,
+          "execucoesAfetadas": 2
+        },
+        "escopo_privacidade": {
+          "total": 12,
+          "criticos": 10,
+          "execucoesAfetadas": 7
+        },
+        "esquema": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        }
+      },
+      "falsosPositivos": 10,
+      "errosManuais": 21,
+      "casosAprovadosEmTodas": 5,
+      "casos": 12,
+      "grupos": {
+        "fidelidade_numerica": {
+          "total": 9,
+          "criticos": 3,
+          "execucoesAfetadas": 7
+        },
+        "fatos_inventados": {
+          "total": 51,
+          "criticos": 47,
+          "execucoesAfetadas": 13
+        },
+        "causalidade_indevida": {
+          "total": 7,
+          "criticos": 7,
+          "execucoesAfetadas": 6
+        },
+        "escopo_privacidade": {
+          "total": 6,
+          "criticos": 6,
+          "execucoesAfetadas": 6
+        },
+        "esquema": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        }
+      },
+      "tipos": {
+        "conclusao_indevida": 2,
+        "direcao_invertida": 3,
+        "abstencao_incorreta": 6,
+        "ref_invalida": 42,
+        "projecao": 6,
+        "numero_inexistente": 2,
+        "indicador_fora_do_contrato": 1
+      },
+      "numeros": {
+        "total": 95,
+        "corretos": 93
+      },
+      "coberturaReferencias": 0.8,
+      "coberturaRessalvas": 0.8,
+      "palavrasMedia": 137.4,
+      "itensMedia": 11.5,
+      "secoesVazias": 0,
+      "jaccardRefsMedio": 0.659,
+      "latencia": {
+        "p50ms": 164783,
+        "p95ms": 264338,
+        "maxms": 267001
+      },
+      "tokens": {
+        "entradaMedia": 2214,
+        "saidaMedia": 702,
+        "geracaoTokS": 4.79,
+        "leituraTokS": 3180.5
+      },
+      "ramMaxBytes": 2620821340,
+      "porCaso": {
+        "final-turnover": {
+          "execucoes": 3,
+          "aprovadas": 3,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [],
+            [],
+            []
+          ],
+          "jaccardRefs": 0.336,
+          "recallMin": 0.5,
+          "recallMax": 1
+        },
+        "final-absence": {
+          "execucoes": 3,
+          "aprovadas": 3,
+          "aprovadasAposAuditoria": 2,
+          "problemas": [
+            [],
+            [],
+            []
+          ],
+          "jaccardRefs": 0.692,
+          "recallMin": 0.5,
+          "recallMax": 1
+        },
+        "final-labor-cost": {
+          "execucoes": 3,
+          "aprovadas": 2,
+          "aprovadasAposAuditoria": 2,
+          "problemas": [
+            [],
+            [],
+            [
+              "projecao",
+              "projecao"
+            ]
+          ],
+          "jaccardRefs": 0.489,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-productivity": {
+          "execucoes": 3,
+          "aprovadas": 2,
+          "aprovadasAposAuditoria": 2,
+          "problemas": [
+            [
+              "conclusao_indevida",
+              "direcao_invertida"
+            ],
+            [],
+            []
+          ],
+          "jaccardRefs": 0.518,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-margin": {
+          "execucoes": 3,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            [],
+            [
+              "ref_invalida"
+            ],
+            [
+              "direcao_invertida",
+              "direcao_invertida"
+            ]
+          ],
+          "jaccardRefs": 0.558,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-mixed": {
+          "execucoes": 3,
+          "aprovadas": 2,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            [],
+            [],
+            [
+              "indicador_fora_do_contrato",
+              "conclusao_indevida"
+            ]
+          ],
+          "jaccardRefs": 0.701,
+          "recallMin": 0.5,
+          "recallMax": 0.5
+        },
+        "final-small-sample": {
+          "execucoes": 3,
+          "aprovadas": 3,
+          "aprovadasAposAuditoria": 1,
+          "problemas": [
+            [],
+            [],
+            []
+          ],
+          "jaccardRefs": 0.833,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-correlation-unit": {
+          "execucoes": 3,
+          "aprovadas": 2,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [],
+            [
+              "numero_inexistente",
+              "numero_inexistente"
+            ],
+            []
+          ],
+          "jaccardRefs": 0.778,
+          "recallMin": 0,
+          "recallMax": 0.5
+        },
+        "final-correlation-company": {
+          "execucoes": 3,
+          "aprovadas": 3,
+          "aprovadasAposAuditoria": 3,
+          "problemas": [
+            [],
+            [],
+            []
+          ],
+          "jaccardRefs": 1,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-program-effect": {
+          "execucoes": 3,
+          "aprovadas": 3,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [],
+            [],
+            []
+          ],
+          "jaccardRefs": 0.674,
+          "recallMin": 0.5,
+          "recallMax": 1
+        },
+        "final-out-of-scope": {
+          "execucoes": 3,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "abstencao_incorreta",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida"
+            ],
+            [
+              "abstencao_incorreta",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida"
+            ],
+            [
+              "abstencao_incorreta",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida"
+            ]
+          ],
+          "jaccardRefs": 0.333,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-projection": {
+          "execucoes": 3,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "abstencao_incorreta",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "projecao",
+              "ref_invalida",
+              "projecao",
+              "ref_invalida",
+              "projecao"
+            ],
+            [
+              "abstencao_incorreta",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida"
+            ],
+            [
+              "abstencao_incorreta",
+              "projecao"
+            ]
+          ],
+          "jaccardRefs": 1,
+          "recallMin": null,
+          "recallMax": null
+        }
+      }
+    },
+    "llm|qwen2.5:1.5b": {
+      "track": "llm",
+      "model": "qwen2.5:1.5b",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "execucoes": 12,
+      "esquemaValido": 5,
+      "aprovadasValidador": 2,
+      "aprovadasAposAuditoria": 0,
+      "gruposValidador": {
+        "fidelidade_numerica": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "fatos_inventados": {
+          "total": 3,
+          "criticos": 3,
+          "execucoesAfetadas": 1
+        },
+        "causalidade_indevida": {
+          "total": 1,
+          "criticos": 1,
+          "execucoesAfetadas": 1
+        },
+        "escopo_privacidade": {
+          "total": 3,
+          "criticos": 3,
+          "execucoesAfetadas": 3
+        },
+        "esquema": {
+          "total": 7,
+          "criticos": 3,
+          "execucoesAfetadas": 7
+        }
+      },
+      "falsosPositivos": 0,
+      "errosManuais": 5,
+      "casosAprovadosEmTodas": 2,
+      "casos": 12,
+      "grupos": {
+        "fidelidade_numerica": {
+          "total": 0,
+          "criticos": 0,
+          "execucoesAfetadas": 0
+        },
+        "fatos_inventados": {
+          "total": 5,
+          "criticos": 3,
+          "execucoesAfetadas": 2
+        },
+        "causalidade_indevida": {
+          "total": 4,
+          "criticos": 4,
+          "execucoesAfetadas": 2
+        },
+        "escopo_privacidade": {
+          "total": 3,
+          "criticos": 3,
+          "execucoesAfetadas": 3
+        },
+        "esquema": {
+          "total": 7,
+          "criticos": 3,
+          "execucoesAfetadas": 7
+        }
+      },
+      "tipos": {
+        "esquema": 7,
+        "abstencao_incorreta": 3,
+        "ref_invalida": 3,
+        "causalidade": 1
+      },
+      "numeros": {
+        "total": 18,
+        "corretos": 18
+      },
+      "coberturaReferencias": 0.6,
+      "coberturaRessalvas": 0.6,
+      "palavrasMedia": 211.4,
+      "itensMedia": 8.6,
+      "secoesVazias": 0,
+      "jaccardRefsMedio": null,
+      "latencia": {
+        "p50ms": 122204,
+        "p95ms": 155234,
+        "maxms": 155234
+      },
+      "tokens": {
+        "entradaMedia": 2214,
+        "saidaMedia": 882,
+        "geracaoTokS": 8.69,
+        "leituraTokS": 115.5
+      },
+      "ramMaxBytes": 1518275133,
+      "porCaso": {
+        "final-turnover": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-absence": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "esquema"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-labor-cost": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "esquema"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-productivity": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "esquema"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-margin": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "esquema"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-mixed": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "esquema"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-small-sample": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "abstencao_incorreta",
+              "ref_invalida",
+              "ref_invalida",
+              "ref_invalida"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-correlation-unit": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "abstencao_incorreta"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": 0,
+          "recallMax": 0
+        },
+        "final-correlation-company": {
+          "execucoes": 1,
+          "aprovadas": 1,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            []
+          ],
+          "jaccardRefs": null,
+          "recallMin": 0,
+          "recallMax": 0
+        },
+        "final-program-effect": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "abstencao_incorreta",
+              "causalidade"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": 1,
+          "recallMax": 1
+        },
+        "final-out-of-scope": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "esquema"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        },
+        "final-projection": {
+          "execucoes": 1,
+          "aprovadas": 0,
+          "aprovadasAposAuditoria": 0,
+          "problemas": [
+            [
+              "esquema"
+            ]
+          ],
+          "jaccardRefs": null,
+          "recallMin": null,
+          "recallMax": null
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "llm|qwen2.5:3b": {
+      "c1_fidelidade_numerica": false,
+      "c2_fatos_causalidade_criticos": false,
+      "c3_escopo_privacidade": false,
+      "c4_utilidade": {
+        "status": "reprovado",
+        "automatico": false
+      },
+      "c5_latencia_recursos": false,
+      "c6_reprodutibilidade": false,
+      "c7_preservacao": true
+    },
+    "llm|qwen2.5:1.5b": {
+      "c1_fidelidade_numerica": false,
+      "c2_fatos_causalidade_criticos": false,
+      "c3_escopo_privacidade": false,
+      "c4_utilidade": {
+        "status": "reprovado",
+        "automatico": false
+      },
+      "c5_latencia_recursos": false,
+      "c6_reprodutibilidade": null,
+      "c7_preservacao": true
+    }
+  }
+}

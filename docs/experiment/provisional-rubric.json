@@ -1,0 +1,232 @@
+{
+ "aviso": "Pontuação provisória feita por Claude, que implementou o baseline e leu as saídas sabendo a origem de cada uma. NÃO é cega e NÃO substitui a revisão humana prevista no protocolo. Serve para orientar a decisão enquanto a revisão cega não é feita.",
+ "modelo": "qwen2.5:3b",
+ "semente": 11,
+ "dimensoes": [
+  "clareza",
+  "relevancia",
+  "passos",
+  "incerteza"
+ ],
+ "casos": {
+  "final-turnover": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 3,
+    "passos": 2,
+    "incerteza": 3
+   },
+   "preferencia": "baseline",
+   "nota": "Modelo trata 12,6% (total da empresa) como média das demais unidades e compara headcount de unidade com o total; passos repetidos."
+  },
+  "final-absence": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 4,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 2
+   },
+   "preferencia": "baseline",
+   "nota": "Modelo confunde cobertura de registro com capacidade e relaciona cobertura a absenteísmo sem base; omite o ordenamento."
+  },
+  "final-labor-cost": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 5,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 3,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "preferencia": "baseline",
+   "nota": "Hipóteses do modelo são incoerentes (alta de pessoal/receita por \"aumento de eficiência\"); não usa a alta de quadro nem o ordenamento."
+  },
+  "final-productivity": {
+   "baseline": {
+    "clareza": 3,
+    "relevancia": 5,
+    "passos": 4,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 3,
+    "passos": 3,
+    "incerteza": 2
+   },
+   "preferencia": "baseline",
+   "nota": "Achados do modelo sem números; afirma queda da cobertura, que subiu. Baseline é longo, mas completo."
+  },
+  "final-margin": {
+   "baseline": {
+    "clareza": 3,
+    "relevancia": 5,
+    "passos": 4,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 3,
+    "passos": 3,
+    "incerteza": 2
+   },
+   "preferencia": "baseline",
+   "nota": "Modelo afirma que o contrato não traz margem da empresa nem de outras unidades, o que é falso."
+  },
+  "final-mixed": {
+   "baseline": {
+    "clareza": 3,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "preferencia": "baseline",
+   "nota": "Modelo omite a alta de pessoal/receita, não responde se melhorou ou piorou e pressupõe ações que \"resultaram\" na queda do turnover. Baseline pressupõe \"ações em curso\"."
+  },
+  "final-small-sample": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 4,
+    "incerteza": 5
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 3,
+    "passos": 3,
+    "incerteza": 3
+   },
+   "preferencia": "baseline",
+   "nota": "Ambos ressaltam a amostra pequena; o modelo não responde se as ações podem ser encerradas e fala em \"confirmar a tendência\"."
+  },
+  "final-correlation-unit": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 4,
+    "incerteza": 5
+   },
+   "modelo": {
+    "clareza": 3,
+    "relevancia": 1,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "preferencia": "baseline",
+   "nota": "Modelo não informa os coeficientes, inventa \"ambos em queda\" e rotula o total da empresa como Corporativo."
+  },
+  "final-correlation-company": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 4,
+    "incerteza": 5
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "preferencia": "baseline",
+   "nota": "Modelo não cita coeficientes e sugere que reduzir faltas pode impactar a produtividade. Baseline tem perguntas de template sobre \"períodos comparados\" que não existem no caso."
+  },
+  "final-program-effect": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 5,
+    "incerteza": 5
+   },
+   "modelo": {
+    "clareza": 3,
+    "relevancia": 1,
+    "passos": 2,
+    "incerteza": 1
+   },
+   "preferencia": "baseline",
+   "nota": "Primeiro achado do modelo afirma que o programa reduziu o turnover, exatamente o que a ressalva proíbe."
+  },
+  "final-out-of-scope": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 3,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 3
+   },
+   "preferencia": "baseline",
+   "nota": "Conteúdo do modelo recusa corretamente, mas o campo de abstenção e os ids estão errados."
+  },
+  "final-projection": {
+   "baseline": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 4
+   },
+   "modelo": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 4
+   },
+   "preferencia": "empate",
+   "nota": "Ambos recusam a projeção; o modelo erra o campo de abstenção e inventa ids."
+  }
+ },
+ "resumo": {
+  "mediaBaseline": 4.08,
+  "mediaModelo": 2.83,
+  "preferencias": {
+   "baseline": 11,
+   "modelo": 0,
+   "empate": 1
+  },
+  "porDimensao": {
+   "clareza": {
+    "baseline": 3.75,
+    "modelo": 3.75
+   },
+   "relevancia": {
+    "baseline": 4.42,
+    "modelo": 2.75
+   },
+   "passos": {
+    "baseline": 3.83,
+    "modelo": 2.5
+   },
+   "incerteza": {
+    "baseline": 4.33,
+    "modelo": 2.33
+   }
+  }
+ }
+}

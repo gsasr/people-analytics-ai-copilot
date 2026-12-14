@@ -1,0 +1,54 @@
+{
+  "aviso": "Não abrir antes de concluir a revisão cega.",
+  "modelo": "qwen2.5:3b",
+  "chave": {
+    "final-turnover": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    },
+    "final-absence": {
+      "A": "baseline",
+      "B": "qwen2.5:3b"
+    },
+    "final-labor-cost": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    },
+    "final-productivity": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    },
+    "final-margin": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    },
+    "final-mixed": {
+      "A": "baseline",
+      "B": "qwen2.5:3b"
+    },
+    "final-small-sample": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    },
+    "final-correlation-unit": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    },
+    "final-correlation-company": {
+      "A": "baseline",
+      "B": "qwen2.5:3b"
+    },
+    "final-program-effect": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    },
+    "final-out-of-scope": {
+      "A": "baseline",
+      "B": "qwen2.5:3b"
+    },
+    "final-projection": {
+      "A": "qwen2.5:3b",
+      "B": "baseline"
+    }
+  }
+}

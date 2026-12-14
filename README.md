@@ -14,6 +14,7 @@ Demonstre oito casos pela aba Copiloto, incluindo turnover por unidade, faltas, 
 - [Metodologia estatística](docs/statistics.md)
 - [Segurança, governança e independência](docs/governance.md)
 - [Avaliação reproduzível](docs/evaluation.md)
+- [Experimento P2: síntese executiva generativa × templates](docs/experiment/results.md) — hipótese não confirmada; a demo pública não foi alterada
 
 ### Executar localmente
 
@@ -41,6 +42,16 @@ Com Ollama instalado e em execução, o modelo classifica a intenção com saíd
 ollama pull qwen2.5:1.5b
 node scripts/ask.mjs "Qual é o custo das saídas voluntárias em Logística?"
 node scripts/model-eval.mjs qwen2.5:1.5b 4
+```
+
+### Experimento de síntese generativa (opcional, local)
+
+O experimento P2 compara uma síntese executiva por templates com modelos locais via Ollama, usando o mesmo contrato de dados. Não faz parte da demo pública.
+
+```sh
+node --test tests/experiment.test.mjs
+node experiment/run.mjs evaluation "qwen2.5:3b@11+22+33,qwen2.5:1.5b@11"
+node experiment/report.mjs docs/experiment/runs/evaluation.jsonl docs/experiment/results.json docs/experiment/cases
 ```
 
 ### Evidências visuais

@@ -1,0 +1,15 @@
+{
+  "frozenAt": "2026-12-14T18:15:12.602Z",
+  "files": {
+    "experiment/cases.json": "b7ac19416ef0964952d48c37bffcf65de540166cb3ac4dacf1dfe6c690851c20",
+    "experiment/contract.mjs": "b5690e1a99b82f3cdf4da6088d0de71fdf0611d492ad7368aca84b8d15250f47",
+    "experiment/baseline.mjs": "228b0e31ac23004591674b6bf3bf9882c3c023558c357d874acd22f81e9cde6e",
+    "experiment/generative.mjs": "2c17f5bc40aa12592b7332dffd031af091e8460c0ab993930be25f4fb94debd5",
+    "experiment/schema.mjs": "789e58ff5605782af4d744d8d0359c0a098f1cf46e9ba896ed586ed2cdddd3b7",
+    "experiment/validate.mjs": "2e3d5855fb5331aab0bc7fbe3095f443bbb90e62fa1aa810101fcf78830d788d",
+    "experiment/run.mjs": "44da27a249dd53d245b325099d0a5ea37e76ba42789284c2e610e7b764d1dd60",
+    "docs/experiment/protocol.md": "36c8ba992c755588f7a2447e66ed6dd03c7c7e476dac715efa1bb1a3ab27b6f2",
+    "site/engine.mjs": "0b48a546c905a9a308709b76ee41dd67c5e88151072945309e10de4935813712",
+    "site/data.json": "410de9dc81dfe0d2cadaa05374adc8359d5cb6502d0172808582235c97adf006"
+  }
+}
