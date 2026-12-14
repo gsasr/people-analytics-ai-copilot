@@ -1,7 +1,7 @@
 {
   "qwen2.5:3b": {
-    "revisor": "ChatGPT",
-    "revisorTipo": "ia",
+    "revisor": "Gabriel Santa Rosa",
+    "revisorTipo": "humano",
     "casos": 12,
     "preferenciaModelo": 0,
     "preferenciaBaseline": 12,

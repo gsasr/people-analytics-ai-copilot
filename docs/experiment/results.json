@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:29:19.901Z",
+  "generatedAt": "2026-12-14T21:36:48.452Z",
   "summary": {
     "baseline|templates": {
       "track": "baseline",
@@ -812,9 +812,9 @@
       "c4_utilidade": {
         "status": "reprovado",
         "automatico": false,
-        "revisaoCegaIA": {
-          "revisor": "ChatGPT",
-          "revisorTipo": "ia",
+        "humano": {
+          "revisor": "Gabriel Santa Rosa",
+          "revisorTipo": "humano",
           "casos": 12,
           "preferenciaModelo": 0,
           "preferenciaBaseline": 12,
