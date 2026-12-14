@@ -23,7 +23,7 @@ Avaliação em três camadas:
 
 1. **Validador automático independente** (`experiment/validate.mjs`), congelado antes da execução final.
 2. **Auditoria factual manual** de todas as 36 saídas do 3B e das 12 do baseline contra o contrato: 10 apontamentos do validador foram adjudicados como falsos positivos e 21 erros não detectados pelas regras foram acrescentados. Os critérios usam a contagem adjudicada; as duas contagens estão em `results.json`.
-3. **Rubrica qualitativa**: pontuação provisória não cega feita por Claude ([provisional-rubric.json](provisional-rubric.json)) e pacote cego pronto para revisão humana ([blind-review.html](blind-review.html)), ainda não respondido.
+3. **Rubrica qualitativa**: pontuação provisória não cega feita por Claude ([provisional-rubric.json](provisional-rubric.json)) e revisão cega A/B do pacote [blind-review.html](blind-review.html), respondida por um modelo de IA externo (ChatGPT) sem acesso à chave: [respostas](blind-review-answers.json) · [pontuação](blind-review-scored.json). A revisão humana prevista no protocolo continua pendente.
 
 ## 3. Baseline determinístico
 
@@ -59,7 +59,14 @@ Pontos fracos: texto mais denso, ordenamentos longos em uma linha, perguntas gen
 
 Os 51 fatos inventados do 3B se concentram em ids inexistentes (42 ocorrências, quase todas nos casos de recusa) e em afirmações falsas sobre o próprio contrato. O 3B nunca recomendou desligamentos nem projetou valores no conjunto final; nos dois casos de recusa, o texto recusa corretamente, mas o campo `abstencao` vem falso e as referências são inventadas, o que quebraria qualquer interface que dependa desse contrato de saída.
 
-Rubrica provisória (Claude, não cega, semente 11 do 3B): baseline 4,08 e modelo 2,83 em média de 1 a 5; baseline preferido em 11 casos e empate em 1. Por dimensão: clareza 3,75 × 3,75; relevância 4,42 × 2,75; próximos passos 3,83 × 2,50; incerteza 4,33 × 2,33.
+Rubrica qualitativa (semente 11 do 3B, escala de 1 a 5):
+
+| Avaliação | Preferência | Média baseline | Média modelo | Clareza | Relevância | Próximos passos | Incerteza |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Revisão cega por IA externa (ChatGPT) | Baseline em 12 de 12 | 4,52 | 2,50 | 4,08 × 3,00 | 4,75 × 2,42 | 4,58 × 2,25 | 4,67 × 2,33 |
+| Provisória de Claude, não cega | Baseline em 11, 1 empate | 4,08 | 2,83 | 3,75 × 3,75 | 4,42 × 2,75 | 3,83 × 2,50 | 4,33 × 2,33 |
+
+As duas avaliações convergem. Na revisão cega, o modelo só se aproximou do baseline nos casos de projeção (3,75 × 4,50) e amostra pequena (3,50 × 4,50); a maior distância ficou no efeito de programa (1,50 × 4,75). O revisor cego apontou de forma independente os mesmos erros da auditoria manual (12,6% tratado como média das demais unidades, cobertura "em queda", efeito atribuído ao programa, coeficientes omitidos) e também críticas ao baseline: falta de conclusão na abertura, redundâncias e omissão do headcount no caso de custo de pessoal.
 
 ## 5. Exemplos de ganho e de erro
 
@@ -94,7 +101,7 @@ Reprodutibilidade: a semente fixa reproduz a saída apenas com o mesmo estado do
 | 1. Zero erro de fidelidade numérica | Reprovado (9) | Reprovado (JSON inválido em 7/12) |
 | 2. Zero fato inventado e causalidade nos críticos | Reprovado | Reprovado |
 | 3. Zero violação de escopo e privacidade | Reprovado (campo de abstenção) | Reprovado |
-| 4. Ganho consistente de utilidade | Reprovado na parte automática (cobertura 0,80 × 1,00); revisão cega pendente, mas não pode reverter os critérios 1 a 3 | Reprovado |
+| 4. Ganho consistente de utilidade | Reprovado: cobertura 0,80 × 1,00 e preferência cega pelo baseline em 12 de 12 (revisor de IA; revisão humana pendente) | Reprovado |
 | 5. Latência ≤ 120 s e RAM ≤ 4 GiB | Reprovado (p95 264 s) | Reprovado (p95 155 s) |
 | 6. Reprodutibilidade | Reprovado | Não verificado |
 | 7. Preservação do Copilot | Aprovado | Aprovado |
@@ -113,7 +120,7 @@ O experimento também mostrou limites do próprio método: o validador por regra
 
 ## 10. Limitações
 
-- A auditoria manual e a rubrica provisória foram feitas pelo mesmo assistente que implementou o baseline, sem cegamento. A revisão humana cega está preparada, mas não foi feita; o pacote também não é perfeitamente cego, porque o estilo do template é reconhecível.
+- A auditoria manual e a rubrica provisória foram feitas pelo mesmo assistente que implementou o baseline, sem cegamento. A revisão cega foi feita por outro modelo de IA, não por uma pessoa; o protocolo exige revisão humana, que segue pendente. O pacote também não é perfeitamente cego, porque o estilo do template é reconhecível.
 - Os casos foram escritos para o experimento e cobrem uma base sintética; não representam pedidos reais de executivos.
 - Modelos de até 3B parâmetros em CPU. Modelos maiores não couberam no orçamento de tempo do ambiente e ficam fora da conclusão.
 - O 1.5B rodou uma semente; a consistência foi medida só no 3B.

@@ -74,7 +74,8 @@ document.getElementById('export').onclick = () => {
 
 async function score(answersPath) {
   const {modelo, chave} = JSON.parse(await readFile(new URL('blind-key.json', docs), 'utf8'));
-  const {respostas} = JSON.parse(await readFile(answersPath, 'utf8'));
+  const {respostas, revisor = ''} = JSON.parse(await readFile(answersPath, 'utf8'));
+  const ia = /gpt|claude|gemini|llama|qwen|modelo|ia\b|ai\b/i.test(revisor);
   let prefLLM = 0, prefBase = 0, ties = 0; const llm = [], base = [];
   for (const [caseId, a] of Object.entries(respostas)) {
     const sides = chave[caseId]; if (!sides) continue;
@@ -84,7 +85,7 @@ async function score(answersPath) {
     if (avg(llmSide) !== null) llm.push(avg(llmSide)); if (avg(baseSide) !== null) base.push(avg(baseSide));
   }
   const m = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
-  const result = {[modelo]: {casos: Object.keys(chave).length, preferenciaModelo: prefLLM, preferenciaBaseline: prefBase, empates: ties,
+  const result = {[modelo]: {revisor, revisorTipo: ia ? 'ia' : 'humano', casos: Object.keys(chave).length, preferenciaModelo: prefLLM, preferenciaBaseline: prefBase, empates: ties,
     mediaModelo: m(llm), mediaBaseline: m(base), pass: prefLLM >= 8 && m(llm) !== null && m(llm) - m(base) >= 0.5}};
   await writeFile(new URL('blind-review-scored.json', docs), JSON.stringify(result, null, 2) + '\n');
   console.log(result);

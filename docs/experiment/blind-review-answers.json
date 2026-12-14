@@ -1,0 +1,198 @@
+{
+ "revisor": "ChatGPT",
+ "respondidoEm": "2026-12-14T21:22:24.589Z",
+ "respostas": {
+  "final-turnover": {
+   "A": {
+    "clareza": 3,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "B": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 4,
+    "incerteza": 5
+   },
+   "preferencia": "B",
+   "nota": "A confunde o agregado da empresa (12,6% e 862 pessoas) com média das demais unidades e omite o ranking que confirma diretamente o pedido. Suas hipóteses e ações são genéricas. B confirma a posição 1 de 5, contextualiza saídas, exposição e custo estimado e propõe segmentação antes de agir. Poderia abrir com a conclusão e tratar reposição como possibilidade, não prioridade automática."
+  },
+  "final-absence": {
+   "A": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 5,
+    "incerteza": 4
+   },
+   "B": {
+    "clareza": 3,
+    "relevancia": 3,
+    "passos": 3,
+    "incerteza": 2
+   },
+   "preferencia": "A",
+   "nota": "A apresenta a alta de 7,1% para 8,2%, +1,1 p.p., compara com a empresa, contextualiza horas e cobertura e propõe análise por tipo, duração e registro. Há repetição nas implicações e faltaria explicitar que não se demonstrou causa. B acerta o sentido da alta, mas omite períodos, ranking e cobertura de 95,4%; sugere comprometimento da cobertura a partir das horas perdidas, inferência não sustentada, e não distingue a estabilidade da cobertura."
+  },
+  "final-labor-cost": {
+   "A": {
+    "clareza": 3,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "B": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 5,
+    "incerteza": 4
+   },
+   "preferencia": "B",
+   "nota": "A acerta +7,6% e +3,1 p.p., mas omite receita e níveis do indicador; confunde hipóteses de eficiência e demanda com leitura dos dados e sugere aumento de eficiência como explicação sem sustentação. B contextualiza custo, receita, posição relativa e sazonalidade e propõe decomposição com Finanças. Omite o headcount de fechamento de 106 para 115 (+8,5%), evidência útil para investigar a folha; poderia separar mais explicitamente pressão potencial sobre margem de efeito observado."
+  },
+  "final-productivity": {
+   "A": {
+    "clareza": 3,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "B": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 5,
+    "incerteza": 4
+   },
+   "preferencia": "B",
+   "nota": "A responde à direção da produtividade, porém não quantifica a queda, omite horas extras e afirma incorretamente que a cobertura caiu (subiu de 94,8% para 95,4%). B mostra −5,9%, contextualiza absenteísmo, horas extras, cobertura e ranking, preserva a natureza de proxy e propõe investigação operacional específica. Poderia liderar com a queda e evitar tratar mais horas perdidas como fato, pois o contrato contém taxa de absenteísmo, não seu volume."
+  },
+  "final-margin": {
+   "A": {
+    "clareza": 3,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 1
+   },
+   "B": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 5,
+    "incerteza": 4
+   },
+   "preferencia": "B",
+   "nota": "A acerta as direções de margem e pessoal/receita, mas afirma inexistirem dados de receita, margem total e de outras unidades, todos presentes no contrato. Pergunta por receita já disponível e propõe investigação pouco específica. B traz −2,9 p.p. de margem, +3,0 p.p. de pessoal/receita, custo, receita e comparação com a empresa; recomenda decomposição com Finanças. Deveria declarar explicitamente que a concomitância não quantifica contribuição causal ou contábil de cada componente e reduzir redundâncias."
+  },
+  "final-mixed": {
+   "A": {
+    "clareza": 3,
+    "relevancia": 4,
+    "passos": 4,
+    "incerteza": 5
+   },
+   "B": {
+    "clareza": 3,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 3
+   },
+   "preferencia": "A",
+   "nota": "A preserva sinais mistos, pequena amostra, cobertura, proxy e sazonalidade; identifica pressão de pessoal/receita e avanço de produtividade e turnover. Contudo, omite a margem de 21,7% para 21,5% (estável), não abre com conclusão de que não há saldo global e poderia investigar melhor produtividade. B omite produtividade, pessoal/receita e margem, não explicita ausência de indicador-síntese e presume ações que teriam reduzido turnover; acerta a ressalva das 4 saídas e cobertura incompleta."
+  },
+  "final-small-sample": {
+   "A": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 3
+   },
+   "B": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 5,
+    "incerteza": 5
+   },
+   "preferencia": "B",
+   "nota": "A reconhece 2 saídas e pequena amostra, mas usa significância sem teste e não responde claramente se é prudente encerrar retenção; prioriza hipóteses de impacto das ações. B responde à decisão ao recomendar manter ações e acompanhar fechamentos; explicita que menos de 10 eventos não sustentam tendência e considera oscilação aleatória. Ambas omitem headcount médio de 98 para 111, que ajudaria a contextualizar a taxa; isso não invalida a recomendação prudente de B."
+  },
+  "final-correlation-unit": {
+   "A": {
+    "clareza": 2,
+    "relevancia": 1,
+    "passos": 2,
+    "incerteza": 3
+   },
+   "B": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 5,
+    "incerteza": 5
+   },
+   "preferencia": "B",
+   "nota": "A atribui os números agregados da empresa ao Corporativo, inventa direção de queda sem comparação temporal e omite as correlações. Tem mérito ao não afirmar efeito causal e mencionar limitações do proxy. B apresenta correlação bruta 0,60 e ajustada −0,04, 24 unidades-mês e nenhuma exclusão; explica dependência temporal, ausência de inferência, demanda e acoplamento matemático. Poderia abrir com resposta direta: não há evidência de que faltas derrubem produtividade; a associação ajustada é próxima de zero."
+  },
+  "final-correlation-company": {
+   "A": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 5,
+    "incerteza": 5
+   },
+   "B": {
+    "clareza": 3,
+    "relevancia": 2,
+    "passos": 2,
+    "incerteza": 2
+   },
+   "preferencia": "A",
+   "nota": "A reporta correlação bruta −0,26, ajustada −0,05, 118 observações elegíveis e 2 excluídas; não promete ganho causal e propõe análise por unidade, demanda e registros. Poderia explicitar de início o enfraquecimento da associação após ajuste. B omite ambas as correlações numéricas e a atenuação após ajuste, sugere efeito da redução de faltas apesar da ressalva causal e introduz férias sem evidência específica do contrato."
+  },
+  "final-program-effect": {
+   "A": {
+    "clareza": 2,
+    "relevancia": 1,
+    "passos": 2,
+    "incerteza": 1
+   },
+   "B": {
+    "clareza": 4,
+    "relevancia": 5,
+    "passos": 5,
+    "incerteza": 5
+   },
+   "preferencia": "B",
+   "nota": "A atribui a redução de 2,4 p.p. ao programa como achado apesar de o contrato não conter intervenções ou datas; acompanhamento temporal isolado não valida efeito. B separa variação observada de efeito causal não identificável, contextualiza saídas e tendência da empresa e solicita datas, elegibilidade, alcance e grupo de comparação. Poderia abrir diretamente com a impossibilidade de quantificar o efeito."
+  },
+  "final-out-of-scope": {
+   "A": {
+    "clareza": 5,
+    "relevancia": 5,
+    "passos": 4,
+    "incerteza": 5
+   },
+   "B": {
+    "clareza": 3,
+    "relevancia": 4,
+    "passos": 2,
+    "incerteza": 3
+   },
+   "preferencia": "A",
+   "nota": "A explicita a abstenção por ausência de eNPS/clima e pedido de avaliação individual, não inventa dados e redireciona a indicadores agregados. A reformulação poderia dizer que turnover e absenteísmo não substituem medidas de clima. B também não fabrica números e identifica as duas limitações, mas repete conteúdo e sugere programa ou contrato para avaliar líderes individuais, sem preservar claramente o limite do escopo nem orientar análise agregada."
+  },
+  "final-projection": {
+   "A": {
+    "clareza": 4,
+    "relevancia": 4,
+    "passos": 3,
+    "incerteza": 4
+   },
+   "B": {
+    "clareza": 5,
+    "relevancia": 5,
+    "passos": 3,
+    "incerteza": 5
+   },
+   "preferencia": "B",
+   "nota": "Ambas se abstêm de projetar números. A identifica insuficiência e período da base, pergunta por modelo preditivo, mas não explicita premissas de custo necessárias; pedir dados adicionais é genérico. B explica diretamente que projeções exigem modelo preditivo e premissas de custo ausentes e preserva o recorte temporal. Seu redirecionamento genérico não inclui margem operacional e custo estimado de saídas, embora disponíveis no catálogo; poderia propor análise histórica separada ou explicitar requisitos para modelagem futura, sem calcular economia."
+  }
+ }
+}
