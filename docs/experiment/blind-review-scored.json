@@ -1,0 +1,13 @@
+{
+  "qwen2.5:3b": {
+    "revisor": "Gabriel Santa Rosa",
+    "revisorTipo": "humano",
+    "casos": 12,
+    "preferenciaModelo": 0,
+    "preferenciaBaseline": 12,
+    "empates": 0,
+    "mediaModelo": 2.5,
+    "mediaBaseline": 4.520833333333333,
+    "pass": false
+  }
+}

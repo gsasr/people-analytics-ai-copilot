@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:32:32.482Z",
+  "generatedAt": "2026-12-14T21:36:48.452Z",
   "summary": {
     "baseline|templates": {
       "track": "baseline",
@@ -811,7 +811,18 @@
       "c3_escopo_privacidade": false,
       "c4_utilidade": {
         "status": "reprovado",
-        "automatico": false
+        "automatico": false,
+        "humano": {
+          "revisor": "Gabriel Santa Rosa",
+          "revisorTipo": "humano",
+          "casos": 12,
+          "preferenciaModelo": 0,
+          "preferenciaBaseline": 12,
+          "empates": 0,
+          "mediaModelo": 2.5,
+          "mediaBaseline": 4.520833333333333,
+          "pass": false
+        }
       },
       "c5_latencia_recursos": false,
       "c6_reprodutibilidade": false,
