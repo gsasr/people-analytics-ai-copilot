@@ -23,7 +23,7 @@ Avaliação em três camadas:
 
 1. **Validador automático independente** (`experiment/validate.mjs`), congelado antes da execução final.
 2. **Auditoria factual manual** de todas as 36 saídas do 3B e das 12 do baseline contra o contrato: 10 apontamentos do validador foram adjudicados como falsos positivos e 21 erros não detectados pelas regras foram acrescentados. Os critérios usam a contagem adjudicada; as duas contagens estão em `results.json`.
-3. **Rubrica qualitativa**: pontuação provisória não cega feita por Claude ([provisional-rubric.json](provisional-rubric.json)) e revisão cega A/B do pacote [blind-review.html](blind-review.html), respondida por um modelo de IA externo (ChatGPT) sem acesso à chave: [respostas](blind-review-answers.json) · [pontuação](blind-review-scored.json). A revisão humana prevista no protocolo continua pendente.
+3. **Rubrica qualitativa**: pontuação provisória não cega feita por Claude ([provisional-rubric.json](provisional-rubric.json)) e revisão cega A/B do pacote [blind-review.html](blind-review.html), respondida por um modelo de IA sem acesso à chave: [respostas](blind-review-answers.json) · [pontuação](blind-review-scored.json). A revisão humana prevista no protocolo continua pendente.
 
 ## 3. Baseline determinístico
 
@@ -63,7 +63,7 @@ Rubrica qualitativa (semente 11 do 3B, escala de 1 a 5):
 
 | Avaliação | Preferência | Média baseline | Média modelo | Clareza | Relevância | Próximos passos | Incerteza |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Revisão cega por IA externa (ChatGPT) | Baseline em 12 de 12 | 4,52 | 2,50 | 4,08 × 3,00 | 4,75 × 2,42 | 4,58 × 2,25 | 4,67 × 2,33 |
+| Revisão cega por modelo de IA | Baseline em 12 de 12 | 4,52 | 2,50 | 4,08 × 3,00 | 4,75 × 2,42 | 4,58 × 2,25 | 4,67 × 2,33 |
 | Provisória de Claude, não cega | Baseline em 11, 1 empate | 4,08 | 2,83 | 3,75 × 3,75 | 4,42 × 2,75 | 3,83 × 2,50 | 4,33 × 2,33 |
 
 As duas avaliações convergem. Na revisão cega, o modelo só se aproximou do baseline nos casos de projeção (3,75 × 4,50) e amostra pequena (3,50 × 4,50); a maior distância ficou no efeito de programa (1,50 × 4,75). O revisor cego apontou de forma independente os mesmos erros da auditoria manual (12,6% tratado como média das demais unidades, cobertura "em queda", efeito atribuído ao programa, coeficientes omitidos) e também críticas ao baseline: falta de conclusão na abertura, redundâncias e omissão do headcount no caso de custo de pessoal.
@@ -120,7 +120,7 @@ O experimento também mostrou limites do próprio método: o validador por regra
 
 ## 10. Limitações
 
-- A auditoria manual e a rubrica provisória foram feitas pelo mesmo assistente que implementou o baseline, sem cegamento. A revisão cega foi feita por outro modelo de IA, não por uma pessoa; o protocolo exige revisão humana, que segue pendente. O pacote também não é perfeitamente cego, porque o estilo do template é reconhecível.
+- A auditoria manual e a rubrica provisória foram feitas pelo mesmo assistente que implementou o baseline, sem cegamento. A revisão cega foi feita por um modelo de IA, não por uma pessoa; o protocolo exige revisão humana, que segue pendente. O pacote também não é perfeitamente cego, porque o estilo do template é reconhecível.
 - Os casos foram escritos para o experimento e cobrem uma base sintética; não representam pedidos reais de executivos.
 - Modelos de até 3B parâmetros em CPU. Modelos maiores não couberam no orçamento de tempo do ambiente e ficam fora da conclusão.
 - O 1.5B rodou uma semente; a consistência foi medida só no 3B.

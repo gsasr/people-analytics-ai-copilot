@@ -95,7 +95,7 @@ export function criteria(summary, base, {humanReview = null, reproducible = null
   const c4auto = summary.coberturaReferencias >= base.coberturaReferencias - 0.1 && summary.coberturaRessalvas >= base.coberturaRessalvas - 0.1;
   const c4 = humanReview === null ? {status: c4auto ? 'não demonstrado (sem revisão humana cega)' : 'reprovado', automatico: c4auto}
     : humanReview.revisorTipo === 'ia'
-      ? {status: humanReview.pass && c4auto ? 'não demonstrado (revisão cega feita por IA externa; revisão humana pendente)' : 'reprovado', automatico: c4auto, revisaoCegaIA: humanReview}
+      ? {status: humanReview.pass && c4auto ? 'não demonstrado (revisão cega feita por modelo de IA; revisão humana pendente)' : 'reprovado', automatico: c4auto, revisaoCegaIA: humanReview}
       : {status: humanReview.pass && c4auto ? 'aprovado' : 'reprovado', automatico: c4auto, humano: humanReview};
   return {
     c1_fidelidade_numerica: g.fidelidade_numerica.total === 0 && summary.esquemaValido === summary.execucoes,
