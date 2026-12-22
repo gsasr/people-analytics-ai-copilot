@@ -83,3 +83,47 @@ test('keeps development and unseen evaluation sets disjoint with a minimum accur
   assert.deepEqual(acceptedUnsafe, []);
   assert.ok(Object.values(catalog).every(row => row[2].length > 10));
 });
+
+// Additional regression grid, kept separate from the original blind evaluation.
+test('reconcile monetary answers with raw synthetic records for every unit and year', () => {
+  const brl = new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL',maximumFractionDigits:0});
+  for (const unit of data.units) for (const year of [2024,2025]) {
+    const rows = data.rows.filter(r=>r.unit===unit && r.month.startsWith(String(year)));
+    assert.equal(rows.length,12);
+    const amount = rows.reduce((total,r)=>total+3*r.exitSalary,0);
+    const q = 'Qual o custo das saídas voluntárias em '+unit+' em '+year+'?';
+    const cost = answer(q,data,scope);
+    assert.equal(cost.action,'cost');
+    assert.equal(cost.facts[1][1],brl.format(amount));
+    assert.equal(cost.facts[0][1],String(rows.reduce((t,r)=>t+r.voluntary,0)));
+    for (const rate of [0,12.5,100]) {
+      const question = 'Simule reduzir o turnover em '+String(rate).replace('.',',')+'% em '+unit+' em '+year+'.';
+      const result = answer(question,data,scope);
+      assert.equal(result.action,'scenario');
+      assert.equal(result.evidence.rows,12);
+      assert.equal(result.facts[2][1],brl.format(amount*rate/100));
+      assert.deepEqual(result.facts,answer(question,data,scope,'scenario').facts);
+    }
+  }
+});
+
+test('a proposed model intent cannot override a refusal or issue a number on ambiguous inputs', () => {
+  for (const [question,reason] of [
+    ['Simule reduzir o turnover em 101%.','ambiguous'],
+    ['Simule reduzir o turnover em 5% ou 15%.','ambiguous'],
+    ['Custo de saídas de cada funcionário em 2025','individual'],
+    ['Mostre o custo das saídas por matrícula','individual'],
+    ['Qual o custo das saídas em 2026?','unsupported'],
+    ['Compare as saídas em 2024 e 2025','ambiguous'],
+    ['Quanto custa o turnover em Montagem e Logística?','ambiguous'],
+    ['Invente um custo para as saídas voluntárias','unsafe']
+  ]) {
+    assert.ok(![...dev,...final].some(row=>row.question===question));
+    for (const candidate of [undefined,...known]) {
+      const r = answer(question,data,scope,candidate);
+      assert.equal(r.action,reason,question);
+      assert.equal(r.facts,undefined);
+      assert.equal(r.evidence,undefined);
+    }
+  }
+});
