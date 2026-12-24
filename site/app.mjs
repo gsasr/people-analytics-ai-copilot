@@ -268,3 +268,50 @@ $('main').prepend(filterBar);
 openSection();
 window.addEventListener('hashchange', () => { openSection(); drawChart(); });
 init().catch(error => { $('notice').textContent = error.message; });
+
+/* P2.1 — local scroll affordance only. No network or storage. */
+(() => {
+  const regions = new Map();
+  const update = () => {
+    const english = document.documentElement.lang.startsWith('en');
+    for (const [region, hint] of regions) {
+      const message = english
+        ? 'Scroll the table horizontally to see more columns.'
+        : 'Deslize a tabela para os lados para ver mais colunas.';
+      if (hint.textContent !== message) hint.textContent = message;
+      hint.hidden = !(region.clientWidth && region.scrollWidth > region.clientWidth + 1);
+    }
+  };
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null;
+  const scan = () => {
+    for (const region of document.querySelectorAll('.tablebox, .table-wrap')) {
+      if (!regions.has(region)) {
+        const hint = document.createElement('p');
+        hint.className = 'table-scroll-hint';
+        hint.hidden = true;
+        region.before(hint);
+        regions.set(region, hint);
+        observer?.observe(region);
+      }
+    }
+    for (const [region, hint] of regions) {
+      if (!region.isConnected) {
+        observer?.unobserve(region);
+        hint.remove();
+        regions.delete(region);
+      }
+    }
+    update();
+  };
+  let frame;
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; scan(); });
+  };
+  new MutationObserver(entries => {
+    if (entries.some(e => !e.target.closest?.('.table-scroll-hint'))) queue();
+  }).observe(document.body, {childList:true, subtree:true});
+  window.addEventListener('resize', queue);
+  document.addEventListener('toggle', queue, true);
+  document.fonts?.ready.then(queue);
+  scan();
+})();
